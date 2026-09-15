@@ -11,6 +11,7 @@ import confetti from 'canvas-confetti';
 
 export const ContentGen = ({ 
   initialTopic = '', 
+  presetData = null,
   setActivePage, 
   setPosterPresetData, 
   showToast,
@@ -78,9 +79,45 @@ export const ContentGen = ({
     { label: 'Simple', desc: 'Easy & accessible to all' }
   ];
 
-  // Auto handle topic when redirected from Dashboard
+  // Load preset data if passed when reusing a history item
   useEffect(() => {
-    if (initialTopic) {
+    if (presetData) {
+      if (presetData.topic) {
+        if (topicOptions.includes(presetData.topic)) {
+          setTopic(presetData.topic);
+        } else {
+          setTopic('Custom Topic');
+          setCustomTopic(presetData.topic);
+        }
+      }
+      if (presetData.audience) setTargetAudience(presetData.audience);
+      if (presetData.language) setLanguage(presetData.language);
+      if (presetData.contentType) setContentType(presetData.contentType);
+      if (presetData.tone) setTone(presetData.tone);
+
+      // Restore generated preview if available
+      if (presetData.rawResponse) {
+        setGeneratedData(presetData.rawResponse);
+        setIsSaved(true);
+      } else if (presetData.content || presetData.title) {
+        setGeneratedData({
+          title: presetData.title || 'Loaded Campaign',
+          shortDescription: presetData.shortDescription || (presetData.content ? presetData.content.slice(0, 180) + '...' : ''),
+          mainContent: presetData.content || '',
+          keyFacts: Array.isArray(presetData.keyFacts) && presetData.keyFacts.length > 0 
+            ? presetData.keyFacts 
+            : [`Focus Topic: ${presetData.topic || 'Sustainability'}`, `Audience: ${presetData.audience || 'General'}`],
+          actionPoints: Array.isArray(presetData.actionPoints) && presetData.actionPoints.length > 0 
+            ? presetData.actionPoints 
+            : ['Share this knowledge with peers', 'Implement practical conservation steps today'],
+          callToAction: presetData.callToAction || '#EcoGenAction',
+          hashtags: Array.isArray(presetData.hashtags) && presetData.hashtags.length > 0 
+            ? presetData.hashtags 
+            : ['#EcoGenAI', '#Sustainability']
+        });
+        setIsSaved(true);
+      }
+    } else if (initialTopic) {
       if (topicOptions.includes(initialTopic)) {
         setTopic(initialTopic);
       } else {
@@ -88,7 +125,7 @@ export const ContentGen = ({
         setCustomTopic(initialTopic);
       }
     }
-  }, [initialTopic]);
+  }, [initialTopic, presetData]);
 
   const handleGenerate = async (e) => {
     if (e) e.preventDefault();
@@ -116,6 +153,32 @@ export const ContentGen = ({
       setGeneratedData(response);
       setIsGenerating(false);
 
+      // Automatically save to localStorage with complete schema
+      try {
+        const fullContentText = `${response.shortDescription || ''}\n\n${response.mainContent || ''}\n\nCall to Action: ${response.callToAction || ''}`;
+        saveHistoryItem({
+          topic: effectiveTopic,
+          audience: targetAudience,
+          language,
+          contentType,
+          type: contentType.toLowerCase().includes('poster') ? 'poster-text' : 'article',
+          generatedDate: new Date().toISOString(),
+          title: response.title || `${effectiveTopic} - ${contentType}`,
+          content: fullContentText,
+          shortDescription: response.shortDescription || '',
+          keyFacts: response.keyFacts || [],
+          actionPoints: response.actionPoints || [],
+          callToAction: response.callToAction || '',
+          hashtags: response.hashtags || [],
+          tone,
+          rawResponse: response
+        });
+        setIsSaved(true);
+        if (onHistoryUpdate) onHistoryUpdate();
+      } catch (saveErr) {
+        console.warn('Auto-save history error:', saveErr);
+      }
+
       try {
         confetti({
           particleCount: 45,
@@ -127,7 +190,7 @@ export const ContentGen = ({
       if (response.notice) {
         showToast(response.notice, 'info');
       } else {
-        showToast('Generated with Google Gemini AI!', 'success');
+        showToast('Generated and saved to History!', 'success');
       }
     } catch (err) {
       console.error(err);
@@ -167,16 +230,25 @@ ${generatedData.hashtags.join(' ')}`;
   };
 
   const handleSaveToHistory = () => {
-    if (!generatedData || isSaved) return;
+    if (!generatedData) return;
+    const effectiveTopic = topic === 'Custom Topic' ? customTopic : topic;
 
     saveHistoryItem({
+      topic: effectiveTopic,
+      audience: targetAudience,
+      language,
+      contentType,
       type: contentType.toLowerCase().includes('poster') ? 'poster-text' : 'article',
-      title: generatedData.title,
-      topic: topic === 'Custom Topic' ? customTopic : topic,
-      category: topic,
-      content: `${generatedData.shortDescription}\n\n${generatedData.mainContent}\n\nCall to action: ${generatedData.callToAction}`,
-      tags: generatedData.hashtags || [],
-      metadata: generatedData.metadata || {}
+      generatedDate: new Date().toISOString(),
+      title: generatedData.title || `${effectiveTopic} - ${contentType}`,
+      content: `${generatedData.shortDescription || ''}\n\n${generatedData.mainContent || ''}\n\nCall to action: ${generatedData.callToAction || ''}`,
+      shortDescription: generatedData.shortDescription || '',
+      keyFacts: generatedData.keyFacts || [],
+      actionPoints: generatedData.actionPoints || [],
+      callToAction: generatedData.callToAction || '',
+      hashtags: generatedData.hashtags || [],
+      tone,
+      rawResponse: generatedData
     });
 
     setIsSaved(true);
@@ -189,7 +261,7 @@ ${generatedData.hashtags.join(' ')}`;
     const effectiveTopic = topic === 'Custom Topic' ? customTopic : topic;
     if (setPosterPresetData) {
       setPosterPresetData({
-        headline: generatedData.title.replace(/^.*:\s*/, ''),
+        headline: (generatedData.title || effectiveTopic).replace(/^.*:\s*/, ''),
         subheadline: generatedData.shortDescription || '',
         actionPoints: generatedData.actionPoints ? generatedData.actionPoints.slice(0, 4) : [],
         ctaText: generatedData.callToAction ? generatedData.callToAction.slice(0, 32) : '#ActOnClimate',

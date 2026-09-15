@@ -12,6 +12,7 @@ import confetti from 'canvas-confetti';
 
 export const SocialGen = ({ 
   initialTopic = '',
+  presetData = null,
   setActivePage, 
   setPosterPresetData, 
   showToast,
@@ -71,8 +72,24 @@ export const SocialGen = ({
     { label: 'Simple', desc: 'Easy & accessible' }
   ];
 
+  // Auto handle topic & presets when redirected
   useEffect(() => {
-    if (initialTopic) {
+    if (presetData) {
+      if (presetData.topic) {
+        if (topicOptions.includes(presetData.topic)) {
+          setTopic(presetData.topic);
+        } else {
+          setTopic('Custom Topic');
+          setCustomTopic(presetData.topic);
+        }
+      }
+      if (presetData.audience) setTargetAudience(presetData.audience);
+      if (presetData.language) setLanguage(presetData.language);
+      if (presetData.tone) setTone(presetData.tone);
+      if (presetData.platforms) {
+        setPlatformsData(presetData.platforms);
+      }
+    } else if (initialTopic) {
       if (topicOptions.includes(initialTopic)) {
         setTopic(initialTopic);
       } else {
@@ -80,7 +97,7 @@ export const SocialGen = ({
         setCustomTopic(initialTopic);
       }
     }
-  }, [initialTopic]);
+  }, [initialTopic, presetData]);
 
   const handleGenerateSocial = async (e) => {
     if (e) e.preventDefault();
@@ -108,6 +125,32 @@ export const SocialGen = ({
         setSourceInfo(response.source || 'Google Gemini AI');
         setSavedPlatforms({});
 
+        // Auto-save master social package to localStorage
+        try {
+          const sampleCaption = response.platforms.instagram?.caption || response.platforms.linkedin?.caption || '';
+          const allHashtags = Object.values(response.platforms)
+            .flatMap(p => p.hashtags || [])
+            .filter((v, i, a) => a.indexOf(v) === i);
+
+          saveHistoryItem({
+            topic: effectiveTopic,
+            audience: targetAudience,
+            language,
+            contentType: 'Social Media Post',
+            type: 'social',
+            generatedDate: new Date().toISOString(),
+            title: `Social Media Kit: ${effectiveTopic}`,
+            content: sampleCaption,
+            hashtags: allHashtags,
+            platforms: response.platforms,
+            tone,
+            rawResponse: response
+          });
+          if (onHistoryUpdate) onHistoryUpdate();
+        } catch (saveErr) {
+          console.warn('Social auto-save warning:', saveErr);
+        }
+
         try {
           confetti({ particleCount: 45, spread: 65, origin: { y: 0.6 } });
         } catch (e) {}
@@ -115,7 +158,7 @@ export const SocialGen = ({
         if (response.notice) {
           showToast(response.notice, 'info');
         } else {
-          showToast('Generated 4 platform-specific campaigns with Gemini AI!', 'success');
+          showToast('Generated 4 social campaigns & saved to History!', 'success');
         }
       } else {
         throw new Error('Failed to parse platform data.');
@@ -152,12 +195,18 @@ export const SocialGen = ({
     const effectiveTopic = topic === 'Custom Topic' ? customTopic : topic;
 
     saveHistoryItem({
-      type: 'social',
-      title: `${platformKey.toUpperCase()}: ${effectiveTopic}`,
       topic: effectiveTopic,
-      category: 'Social Campaign',
-      content: `${item.caption}\n\nCall to Action: ${item.callToAction}`,
-      tags: item.hashtags || [],
+      audience: targetAudience,
+      language,
+      contentType: 'Social Media Post',
+      type: 'social',
+      generatedDate: new Date().toISOString(),
+      title: `${platformKey.toUpperCase()}: ${effectiveTopic}`,
+      content: `${item.caption}\n\nCall to Action: ${item.callToAction || ''}`,
+      callToAction: item.callToAction || '',
+      shortDescription: item.shortMessage || '',
+      hashtags: item.hashtags || [],
+      tone,
       metadata: {
         platform: platformKey,
         targetAudience,

@@ -166,12 +166,21 @@ export const PosterGen = ({
       textAlign
     };
 
+    const effectiveTopic = badgeText ? badgeText.replace(/^SDG\s*[\d\w]*:\s*/i, '') : headline || 'Environmental Action';
+
     saveHistoryItem({
+      topic: effectiveTopic,
+      audience: 'General Public',
+      language: 'English',
+      contentType: 'Visual Poster',
       type: 'poster',
-      title: headline,
-      topic: badgeText || headline,
-      category: 'Visual Poster',
+      generatedDate: new Date().toISOString(),
+      title: headline || 'Visual Environmental Poster',
+      content: `${headline}\n${subheadline || ''}\n${(actionPoints || []).join('\n')}\n${ctaText || ''}`,
       previewData: posterPayload,
+      actionPoints: actionPoints || [],
+      callToAction: ctaText || '',
+      hashtags: [ctaText, '#EcoGenPoster', badgeText].filter(Boolean),
       tags: [ctaText, '#EcoGenPoster', badgeText].filter(Boolean)
     });
 

@@ -2,8 +2,12 @@ export const INITIAL_HISTORY_ITEMS = [
   {
     id: 'gen-101',
     type: 'poster',
+    contentType: 'Visual Poster',
     title: 'Say NO to Single-Use Plastic',
     topic: 'Plastic Pollution & Ocean Life',
+    audience: 'General Public',
+    language: 'English',
+    generatedDate: '2026-03-12T10:30:00Z',
     date: '2026-03-12T10:30:00Z',
     category: 'Pollution',
     previewData: {
@@ -21,8 +25,12 @@ export const INITIAL_HISTORY_ITEMS = [
   {
     id: 'gen-102',
     type: 'social',
+    contentType: 'Social Media Post',
     title: '5 Quick Ways to Cut Your Carbon Footprint',
     topic: 'Carbon Footprint & Urban Living',
+    audience: 'Working Professionals',
+    language: 'English',
+    generatedDate: '2026-03-13T14:15:00Z',
     date: '2026-03-13T14:15:00Z',
     category: 'Climate',
     content: `🌿 5 Everyday Habits to Slash Your Carbon Footprint:
@@ -42,8 +50,12 @@ Small conscious actions multiply into massive global changes. Which one are you 
   {
     id: 'gen-103',
     type: 'slogan',
+    contentType: 'Poster Text',
     title: 'Top Reforestation & Tree Planting Slogans',
     topic: 'Afforestation & Forest Conservation',
+    audience: 'School Students',
+    language: 'English',
+    generatedDate: '2026-03-14T09:40:00Z',
     date: '2026-03-14T09:40:00Z',
     category: 'Forestry',
     content: `🌿 "Plant a Tree Today, Breathe Clean Tomorrow."
@@ -56,8 +68,12 @@ Small conscious actions multiply into massive global changes. Which one are you 
   {
     id: 'gen-104',
     type: 'article',
+    contentType: 'Awareness Article',
     title: 'The Silent Crisis: Understanding Ocean Microplastics',
     topic: 'Microplastics & Marine Food Chains',
+    audience: 'College Students',
+    language: 'English',
+    generatedDate: '2026-03-14T16:20:00Z',
     date: '2026-03-14T16:20:00Z',
     category: 'Pollution',
     content: `Every minute, the equivalent of one garbage truck of plastic is dumped into our oceans. However, the most insidious threat is microplastics—tiny particles less than 5mm across.
@@ -74,8 +90,12 @@ What can college students and communities do?
   {
     id: 'gen-105',
     type: 'poster',
+    contentType: 'Visual Poster',
     title: 'Plant a Tree, Breathe Free',
     topic: 'Forest Conservation Drive',
+    audience: 'General Public',
+    language: 'English',
+    generatedDate: '2026-03-15T08:00:00Z',
     date: '2026-03-15T08:00:00Z',
     category: 'Conservation',
     previewData: {
@@ -89,5 +109,26 @@ What can college students and communities do?
       aspectRatio: 'story',
       iconType: 'TreePine',
     }
+  },
+  {
+    id: 'gen-106',
+    type: 'article',
+    contentType: 'Environmental Tips',
+    title: 'जल संरक्षण के आसान और असरदार उपाय',
+    topic: 'Water Conservation',
+    audience: 'Farmers',
+    language: 'Hindi',
+    generatedDate: '2026-03-15T11:20:00Z',
+    date: '2026-03-15T11:20:00Z',
+    category: 'Water',
+    content: `बूंद-बूंद से सागर बनता है और हर बूंद की बचत आने वाली पीढ़ियों के लिए जीवन है।
+
+कृषि और दैनिक जीवन में जल संरक्षण के मुख्य सूत्र:
+1. ड्रिप सिंचाई (Drip Irrigation) प्रणाली अपनाएं जिससे 60% पानी की बचत होती है।
+2. वर्षा जल संचयन (Rainwater Harvesting) के लिए खेतों और मकानों में सोक पिट बनाएं।
+3. जैविक मल्चिंग (Mulching) का प्रयोग कर मिट्टी की नमी बरकरार रखें।
+
+जल है तो कल है! 🌱💧`,
+    tags: ['#SaveWater', '#JalShakti', '#SDG6']
   }
 ];

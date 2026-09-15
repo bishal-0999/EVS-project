@@ -18,6 +18,8 @@ export function App() {
   // Cross-page state transfers
   const [selectedTopic, setSelectedTopic] = useState('');
   const [posterPresetData, setPosterPresetData] = useState(null);
+  const [contentPresetData, setContentPresetData] = useState(null);
+  const [socialPresetData, setSocialPresetData] = useState(null);
 
   const updateHistoryCount = () => {
     const list = getHistory();
@@ -59,6 +61,7 @@ export function App() {
         {activePage === 'content-gen' && (
           <ContentGen
             initialTopic={selectedTopic}
+            presetData={contentPresetData}
             setActivePage={setActivePage}
             setPosterPresetData={setPosterPresetData}
             showToast={showToast}
@@ -69,6 +72,7 @@ export function App() {
         {activePage === 'social-gen' && (
           <SocialGen
             initialTopic={selectedTopic}
+            presetData={socialPresetData}
             setActivePage={setActivePage}
             setPosterPresetData={setPosterPresetData}
             showToast={showToast}
@@ -87,6 +91,9 @@ export function App() {
         {activePage === 'history' && (
           <History
             setActivePage={setActivePage}
+            setPosterPresetData={setPosterPresetData}
+            setContentPresetData={setContentPresetData}
+            setSocialPresetData={setSocialPresetData}
             showToast={showToast}
             onHistoryUpdate={updateHistoryCount}
           />
