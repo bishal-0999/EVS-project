@@ -1,0 +1,64 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    @apply bg-[#080d0a] text-slate-200 overflow-x-hidden;
+    background-image: 
+      radial-gradient(at 0% 0%, rgba(16, 185, 129, 0.08) 0px, transparent 50%),
+      radial-gradient(at 100% 0%, rgba(14, 165, 233, 0.06) 0px, transparent 50%),
+      radial-gradient(at 50% 100%, rgba(5, 150, 105, 0.05) 0px, transparent 50%);
+    background-attachment: fixed;
+  }
+}
+
+@layer components {
+  .glass-card {
+    @apply bg-[#111a15]/80 backdrop-blur-md border border-[#1e3428]/60 shadow-xl rounded-2xl;
+  }
+
+  .glass-card-hover {
+    @apply transition-all duration-300 hover:border-eco-500/50 hover:bg-[#14221b]/90 hover:shadow-2xl hover:shadow-eco-950/40 hover:-translate-y-0.5;
+  }
+
+  .glass-input {
+    @apply bg-[#0b1410]/90 border border-[#213b2c] rounded-xl px-4 py-2.5 text-slate-100 placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-eco-500/50 focus:border-eco-500 transition-all;
+  }
+
+  .gradient-text-eco {
+    @apply bg-clip-text text-transparent bg-gradient-to-r from-eco-400 via-teal-300 to-ocean-400 font-display;
+  }
+
+  .gradient-text-warm {
+    @apply bg-clip-text text-transparent bg-gradient-to-r from-amber-300 via-orange-400 to-rose-400 font-display;
+  }
+
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl font-medium text-slate-950 bg-gradient-to-r from-eco-400 to-emerald-400 hover:from-eco-300 hover:to-emerald-300 active:scale-95 transition-all duration-200 shadow-lg shadow-eco-500/25 cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+
+  .btn-secondary {
+    @apply inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl font-medium text-slate-200 bg-[#15231c] hover:bg-[#1c3026] border border-[#264433] active:scale-95 transition-all duration-200 cursor-pointer disabled:opacity-50;
+  }
+
+  .btn-outline {
+    @apply inline-flex items-center justify-center gap-2 px-4 py-2 rounded-xl font-medium text-eco-400 hover:text-eco-300 hover:bg-eco-950/40 border border-eco-500/40 active:scale-95 transition-all duration-200 cursor-pointer;
+  }
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #090e0b;
+}
+::-webkit-scrollbar-thumb {
+  background: #1c3327;
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #2b523e;
+}
