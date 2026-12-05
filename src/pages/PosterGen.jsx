@@ -279,7 +279,7 @@ export const PosterGen = ({
           <div className="glass-card p-6 border-eco-500/20 space-y-5">
             
             {/* Tab Navigation */}
-            <div className="flex rounded-xl bg-[#09130e] p-1 border border-[#1b3124]">
+            <div className="flex rounded-xl bg-[#080b0f] p-1 border border-[#161d28]">
               <button
                 type="button"
                 onClick={() => setActiveTab('templates')}
@@ -335,8 +335,8 @@ export const PosterGen = ({
                         onClick={() => handleApplyTemplate(tmpl)}
                         className={`p-3.5 rounded-xl border cursor-pointer transition-all space-y-2 group ${
                           isSelected
-                            ? 'bg-[#14281f] border-eco-500 shadow-md'
-                            : 'bg-[#0c1812] border-[#1e3b2a] hover:border-slate-500 hover:bg-[#102219]'
+                            ? 'bg-[#111720] border-eco-500 shadow-md'
+                            : 'bg-[#0a0e13] border-[#1a222f] hover:border-slate-500 hover:bg-[#0e131b]'
                         }`}
                       >
                         <div className="flex items-center justify-between">
@@ -408,7 +408,7 @@ export const PosterGen = ({
                 </div>
 
                 {/* 2-4 Action Points List */}
-                <div className="space-y-2 pt-1 border-t border-[#1a3124]">
+                <div className="space-y-2 pt-1 border-t border-[#161c28]">
                   <div className="flex items-center justify-between">
                     <label className="text-xs font-bold uppercase tracking-wider text-slate-300">
                       Action Points ({actionPoints.length}/4)
@@ -451,7 +451,7 @@ export const PosterGen = ({
                 </div>
 
                 {/* CTA & Organizer */}
-                <div className="grid grid-cols-2 gap-3 pt-2 border-t border-[#1a3124]">
+                <div className="grid grid-cols-2 gap-3 pt-2 border-t border-[#161c28]">
                   <div>
                     <label className="block text-xs font-bold uppercase tracking-wider text-slate-300 mb-1">
                       Call To Action Tag
@@ -499,7 +499,7 @@ export const PosterGen = ({
                         className={`p-2 rounded-xl text-xs font-semibold border text-center transition-all ${
                           fontSize === fs.id
                             ? 'bg-eco-950 border-eco-500 text-eco-300 shadow-sm'
-                            : 'bg-[#0b1410] border-[#1d3326] text-slate-400 hover:text-slate-200'
+                            : 'bg-[#090c10] border-[#181e2a] text-slate-400 hover:text-slate-200'
                         }`}
                       >
                         {fs.label}
@@ -528,7 +528,7 @@ export const PosterGen = ({
                           className={`p-2 rounded-xl text-xs font-medium border flex items-center justify-center gap-1.5 transition-all ${
                             textAlign === align.id
                               ? 'bg-eco-950 border-eco-500 text-eco-300 shadow-sm'
-                              : 'bg-[#0b1410] border-[#1d3326] text-slate-400 hover:text-slate-200'
+                              : 'bg-[#090c10] border-[#181e2a] text-slate-400 hover:text-slate-200'
                           }`}
                         >
                           <Icon className="w-3.5 h-3.5" />
@@ -553,7 +553,7 @@ export const PosterGen = ({
                         className={`p-2 rounded-xl text-center border transition-all ${
                           aspectRatio === ar.id
                             ? 'bg-eco-950 border-eco-500 text-eco-300 shadow-sm'
-                            : 'bg-[#0b1410] border-[#1d3326] text-slate-400 hover:text-slate-200'
+                            : 'bg-[#090c10] border-[#181e2a] text-slate-400 hover:text-slate-200'
                         }`}
                       >
                         <span className="text-xs font-bold block">{ar.label.split(' ')[0]}</span>
@@ -580,8 +580,8 @@ export const PosterGen = ({
                         }}
                         className={`p-2 rounded-xl text-xs font-medium border flex items-center gap-2 transition-all ${
                           bgColor === theme.class
-                            ? 'border-eco-400 bg-[#16291f] text-white'
-                            : 'border-[#1b3124] bg-[#0c1611] text-slate-400 hover:text-slate-200'
+                            ? 'border-eco-400 bg-[#121822] text-white'
+                            : 'border-[#161d28] bg-[#0a0d12] text-slate-400 hover:text-slate-200'
                         }`}
                       >
                         <span 
@@ -608,7 +608,7 @@ export const PosterGen = ({
                         className={`px-2.5 py-1.5 rounded-lg text-xs font-medium border transition-all ${
                           iconType === ic
                             ? 'bg-eco-500 text-slate-950 font-bold border-eco-400'
-                            : 'bg-[#0d1712] text-slate-300 border-[#1c3527] hover:border-slate-500'
+                            : 'bg-[#0b0e13] text-slate-300 border-[#171f2b] hover:border-slate-500'
                         }`}
                       >
                         {ic}
@@ -625,10 +625,10 @@ export const PosterGen = ({
 
         {/* Right Live Preview Canvas Area (7 Columns) */}
         <div className="lg:col-span-7 space-y-4">
-          <div className="glass-card p-6 border-eco-500/20 flex flex-col items-center justify-between min-h-[620px] bg-[#08100c]/70">
+          <div className="glass-card p-6 border-eco-500/20 flex flex-col items-center justify-between min-h-[620px] bg-[#07090d]/70">
             
             {/* Top Preview Bar */}
-            <div className="w-full flex items-center justify-between pb-4 mb-2 border-b border-[#1c3326]">
+            <div className="w-full flex items-center justify-between pb-4 mb-2 border-b border-[#171e2a]">
               <div className="flex items-center gap-2">
                 <span className="w-2.5 h-2.5 rounded-full bg-teal-400 animate-pulse" />
                 <span className="text-xs font-bold uppercase tracking-wider text-slate-300">
@@ -665,7 +665,7 @@ export const PosterGen = ({
             </div>
 
             {/* Bottom Export Bar */}
-            <div className="w-full pt-4 mt-auto border-t border-[#1c3326] flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-400">
+            <div className="w-full pt-4 mt-auto border-t border-[#171e2a] flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-400">
               <div className="flex items-center gap-1.5">
                 <CheckCircle2 className="w-4 h-4 text-emerald-400" />
                 <span>Client-side 2.5x DPI Rasterization (No external API needed)</span>

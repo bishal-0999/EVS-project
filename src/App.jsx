@@ -1,4 +1,5 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
+import { flushSync } from 'react-dom';
 import { Navbar } from './components/Navbar';
 import { Footer } from './components/Footer';
 import { Toast } from './components/Toast';
@@ -11,7 +12,26 @@ import { About } from './pages/About';
 import { getHistory } from './utils/storage';
 
 export function App() {
-  const [activePage, setActivePage] = useState('dashboard');
+  const [activePage, updateActivePage] = useState('dashboard');
+  const transition = useRef(null);
+  const mainRef = useRef(null);
+  const setActivePage = (page) => {
+    if (page === activePage) {
+      window.scrollTo({ top: 0, behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth' });
+      return;
+    }
+    transition.current?.skipTransition();
+    const update = () => {
+      flushSync(() => updateActivePage(page));
+      window.scrollTo({ top: 0, behavior: 'instant' });
+      mainRef.current?.focus({ preventScroll: true });
+    };
+    if (document.startViewTransition && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      transition.current = document.startViewTransition(update);
+    } else {
+      update();
+    }
+  };
   const [toast, setToast] = useState({ message: '', type: 'success' });
   const [historyCount, setHistoryCount] = useState(0);
 
@@ -39,7 +59,7 @@ export function App() {
   };
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#080d0a] text-slate-100 selection:bg-eco-500 selection:text-slate-950 font-sans">
+    <div className="ecogen-theme min-h-screen flex flex-col bg-[#07080b] text-slate-100 selection:bg-eco-500 selection:text-slate-950 font-sans">
       {/* Sticky Header Navigation */}
       <Navbar
         activePage={activePage}
@@ -48,7 +68,8 @@ export function App() {
       />
 
       {/* Main App Page View Container */}
-      <main className="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 pt-8">
+      <main id="main-content" ref={mainRef} tabIndex={-1} className="app-main">
+        <div key={activePage} className="page-slide" data-page={activePage}>
         {activePage === 'dashboard' && (
           <Dashboard
             setActivePage={setActivePage}
@@ -104,6 +125,7 @@ export function App() {
             setActivePage={setActivePage}
           />
         )}
+        </div>
       </main>
 
       {/* Toast Alert Notification */}

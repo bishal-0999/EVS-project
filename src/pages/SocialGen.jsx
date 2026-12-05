@@ -1,3 +1,5 @@
+import { SOCIAL_AUDIENCES, normalizeSocialAudience } from '../../shared/socialAudiences';
+import { getAudienceProfile } from '../../shared/audienceProfiles';
 import React, { useState, useEffect } from 'react';
 import { 
   Share2, Sparkles, Copy, Check, RefreshCw, BookmarkPlus, 
@@ -47,14 +49,7 @@ export const SocialGen = ({
     'Custom Topic'
   ];
 
-  const audienceOptions = [
-    'Children',
-    'School Students',
-    'College Students',
-    'General Public',
-    'Farmers',
-    'Working Professionals'
-  ];
+  const audienceOptions = SOCIAL_AUDIENCES;
 
   const languageOptions = [
     { label: 'English', native: 'English' },
@@ -83,11 +78,14 @@ export const SocialGen = ({
           setCustomTopic(presetData.topic);
         }
       }
-      if (presetData.audience) setTargetAudience(presetData.audience);
+      if (presetData.audience) setTargetAudience(normalizeSocialAudience(presetData.audience));
       if (presetData.language) setLanguage(presetData.language);
       if (presetData.tone) setTone(presetData.tone);
-      if (presetData.platforms) {
+      if (presetData.platforms && SOCIAL_AUDIENCES.includes(presetData.audience)) {
         setPlatformsData(presetData.platforms);
+      } else {
+        setPlatformsData(null);
+        setSavedPlatforms({});
       }
     } else if (initialTopic) {
       if (topicOptions.includes(initialTopic)) {
@@ -177,7 +175,7 @@ export const SocialGen = ({
   const handleCopyPlatformText = (platformKey) => {
     if (!platformsData || !platformsData[platformKey]) return;
     const item = platformsData[platformKey];
-    
+
     let text = `${item.caption}\n\n`;
     if (item.shortMessage) text += `📌 Highlight: ${item.shortMessage}\n\n`;
     if (item.callToAction) text += `👉 ${item.callToAction}\n\n`;
@@ -236,7 +234,7 @@ export const SocialGen = ({
       });
     }
     setActivePage('poster-gen');
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+
   };
 
   const platformTabs = [
@@ -279,7 +277,7 @@ export const SocialGen = ({
                 className="glass-input w-full text-xs font-medium cursor-pointer"
               >
                 {topicOptions.map((opt) => (
-                  <option key={opt} value={opt} className="bg-[#0b1410] text-slate-100">
+                  <option key={opt} value={opt} className="bg-[#090c10] text-slate-100">
                     {opt}
                   </option>
                 ))}
@@ -306,16 +304,25 @@ export const SocialGen = ({
                 <span>2. Target Audience</span>
               </label>
               <select
+                aria-label="Target audience"
+                aria-describedby="audience-guidance"
                 value={targetAudience}
-                onChange={(e) => setTargetAudience(e.target.value)}
+                disabled={isGenerating}
+                onChange={(e) => {
+                  setTargetAudience(e.target.value);
+                  setPlatformsData(null);
+                  setSourceInfo(null);
+                  setSavedPlatforms({});
+                }}
                 className="glass-input w-full text-xs font-medium cursor-pointer"
               >
                 {audienceOptions.map((aud) => (
-                  <option key={aud} value={aud} className="bg-[#0b1410] text-slate-100">
+                  <option key={aud} value={aud} className="bg-[#090c10] text-slate-100">
                     {aud}
                   </option>
                 ))}
               </select>
+              <p id="audience-guidance" className="mt-2 text-xs leading-relaxed text-slate-400" aria-live="polite">{getAudienceProfile(targetAudience).summary}</p>
             </div>
 
             {/* 3. Language Selector */}
@@ -332,8 +339,8 @@ export const SocialGen = ({
                     onClick={() => setLanguage(lang.label)}
                     className={`px-2 py-2 rounded-xl text-xs font-medium border text-center transition-all ${
                       language === lang.label
-                        ? 'bg-[#142e20] border-eco-500 text-eco-300 shadow-sm'
-                        : 'bg-[#09130e] border-[#1b3124] text-slate-400 hover:text-slate-200'
+                        ? 'bg-[#131923] border-eco-500 text-eco-300 shadow-sm'
+                        : 'bg-[#080b0f] border-[#161d28] text-slate-400 hover:text-slate-200'
                     }`}
                   >
                     <span className="block font-semibold">{lang.label}</span>
@@ -356,8 +363,8 @@ export const SocialGen = ({
                     onClick={() => setTone(t.label)}
                     className={`p-2 rounded-xl text-left border transition-all ${
                       tone === t.label
-                        ? 'bg-[#152e20] border-eco-500 text-eco-300'
-                        : 'bg-[#09120e] border-[#1b3124] text-slate-400 hover:text-slate-200'
+                        ? 'bg-[#131924] border-eco-500 text-eco-300'
+                        : 'bg-[#080a0e] border-[#161d28] text-slate-400 hover:text-slate-200'
                     }`}
                   >
                     <span className="text-xs font-semibold block">{t.label}</span>
@@ -395,7 +402,7 @@ export const SocialGen = ({
             
             {/* Top Platform Switcher Tabs */}
             <div>
-              <div className="flex flex-wrap items-center justify-between pb-3 border-b border-[#1c3326] gap-2">
+              <div className="flex flex-wrap items-center justify-between pb-3 border-b border-[#171e2a] gap-2">
                 <div className="flex items-center gap-2">
                   <span className="w-2.5 h-2.5 rounded-full bg-pink-400 animate-pulse" />
                   <span className="text-xs font-bold uppercase tracking-wider text-slate-300">
@@ -421,8 +428,8 @@ export const SocialGen = ({
                       onClick={() => setActivePlatform(p.id)}
                       className={`p-2.5 rounded-xl border transition-all text-left flex flex-col justify-between ${
                         isSelected
-                          ? 'bg-[#152a1e] border-eco-400 text-white shadow-md'
-                          : 'bg-[#09130e] border-[#1b3124] text-slate-400 hover:text-slate-200 hover:border-slate-600'
+                          ? 'bg-[#121822] border-eco-400 text-white shadow-md'
+                          : 'bg-[#080b0f] border-[#161d28] text-slate-400 hover:text-slate-200 hover:border-slate-600'
                       }`}
                     >
                       <div className="flex items-center justify-between w-full">
@@ -468,7 +475,7 @@ export const SocialGen = ({
               <div className="my-4 space-y-5 animate-fade-in">
                 
                 {/* Platform Header & Actions */}
-                <div className="flex items-center justify-between p-3 rounded-xl bg-[#09130e] border border-[#1a3325]">
+                <div className="flex items-center justify-between p-3 rounded-xl bg-[#080b0f] border border-[#161d29]">
                   <div className="flex items-center gap-2">
                     <span className="text-lg">
                       {platformTabs.find(p => p.id === activePlatform)?.icon}
@@ -522,21 +529,21 @@ export const SocialGen = ({
                 </div>
 
                 {/* 1. Main Caption Box */}
-                <div className="p-4 rounded-2xl bg-[#060c08] border border-[#16271e] space-y-2">
+                <div className="p-4 rounded-2xl bg-[#05070a] border border-[#121720] space-y-2">
                   <div className="flex items-center justify-between text-xs font-bold text-slate-300 uppercase tracking-wider">
                     <span>1. Main Caption / Post Text</span>
                     <span className="text-[10px] text-slate-500 font-normal">
                       {currentPlatformContent.caption.length} characters
                     </span>
                   </div>
-                  <div className="text-xs sm:text-sm text-slate-200 whitespace-pre-wrap leading-relaxed font-sans bg-[#09130e] p-3.5 rounded-xl border border-[#1b3627]">
+                  <div className="text-xs sm:text-sm text-slate-200 whitespace-pre-wrap leading-relaxed font-sans bg-[#080b0f] p-3.5 rounded-xl border border-[#171f2b]">
                     {currentPlatformContent.caption}
                   </div>
                 </div>
 
                 {/* 2. Short Message / Hook */}
                 {currentPlatformContent.shortMessage && (
-                  <div className="p-3.5 rounded-xl bg-[#08120d] border border-[#182f22] space-y-1">
+                  <div className="p-3.5 rounded-xl bg-[#070a0e] border border-[#141b26] space-y-1">
                     <span className="text-[10px] font-bold uppercase tracking-wider text-teal-400">
                       2. Short Hook / Story Message
                     </span>
@@ -548,7 +555,7 @@ export const SocialGen = ({
 
                 {/* 3. Call To Action Prompt */}
                 {currentPlatformContent.callToAction && (
-                  <div className="p-3.5 rounded-xl bg-[#0a1610] border border-eco-500/30 space-y-1">
+                  <div className="p-3.5 rounded-xl bg-[#090c11] border border-eco-500/30 space-y-1">
                     <span className="text-[10px] font-bold uppercase tracking-wider text-eco-400">
                       3. Call to Action
                     </span>
@@ -570,7 +577,7 @@ export const SocialGen = ({
                             navigator.clipboard.writeText(tag);
                             showToast(`Copied hashtag ${tag}`, 'info');
                           }}
-                          className="text-xs px-2.5 py-1 rounded-lg bg-[#0e1f16] hover:bg-[#153324] text-eco-400 border border-[#1c3f2b] cursor-pointer transition-colors"
+                          className="text-xs px-2.5 py-1 rounded-lg bg-[#0d1118] hover:bg-[#151b26] text-eco-400 border border-[#1a2231] cursor-pointer transition-colors"
                           title="Click to copy hashtag"
                         >
                           {tag}
@@ -585,7 +592,7 @@ export const SocialGen = ({
 
             {/* Empty Canvas State */}
             {!isGenerating && !platformsData && (
-              <div className="my-auto py-16 flex flex-col items-center justify-center text-center space-y-4 p-8 border-2 border-dashed border-[#1a3124] rounded-2xl bg-[#09120d]/40">
+              <div className="my-auto py-16 flex flex-col items-center justify-center text-center space-y-4 p-8 border-2 border-dashed border-[#161c28] rounded-2xl bg-[#080a0e]/40">
                 <div className="w-14 h-14 rounded-2xl bg-[#1a111a] flex items-center justify-center text-pink-400">
                   <Share2 className="w-7 h-7" />
                 </div>
@@ -610,7 +617,7 @@ export const SocialGen = ({
 
             {/* Bottom Actions Bridge */}
             {platformsData && !isGenerating && (
-              <div className="pt-4 border-t border-[#1c3326] flex flex-col sm:flex-row items-center justify-between gap-3">
+              <div className="pt-4 border-t border-[#171e2a] flex flex-col sm:flex-row items-center justify-between gap-3">
                 <div className="text-xs text-slate-400 flex items-center gap-1.5">
                   <CheckCircle2 className="w-4 h-4 text-emerald-400" />
                   <span>Ready to post or convert into a visual awareness graphic</span>

@@ -3,7 +3,7 @@ import { Leaf, Heart, Globe, Sparkles, ShieldCheck } from 'lucide-react';
 
 export const Footer = ({ setActivePage }) => {
   return (
-    <footer className="mt-20 border-t border-[#1a2f23] bg-[#070c09] text-slate-400">
+    <footer className="mt-20 border-t border-[#151c27] bg-[#06070a] text-slate-400">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
         <div className="grid grid-cols-1 md:grid-cols-4 gap-8">
           
@@ -11,7 +11,7 @@ export const Footer = ({ setActivePage }) => {
           <div className="md:col-span-2 space-y-4">
             <div className="flex items-center gap-2.5">
               <div className="w-8 h-8 rounded-lg bg-gradient-to-tr from-eco-500 to-teal-400 p-0.5">
-                <div className="w-full h-full bg-[#0d1712] rounded-[6px] flex items-center justify-center">
+                <div className="w-full h-full bg-[#0b0e13] rounded-[6px] flex items-center justify-center">
                   <Leaf className="w-4 h-4 text-eco-400" />
                 </div>
               </div>
@@ -24,13 +24,13 @@ export const Footer = ({ setActivePage }) => {
               An intelligent generative platform engineered to amplify environmental awareness, support UN Sustainable Development Goals (SDG 13, 14, 15), and empower youth-driven climate communication.
             </p>
             <div className="flex flex-wrap gap-2 pt-2">
-              <span className="text-xs px-2.5 py-1 rounded-lg bg-[#111f18] text-emerald-300 border border-[#203a2c]">
+              <span className="text-xs px-2.5 py-1 rounded-lg bg-[#0e1219] text-emerald-300 border border-[#1a2230]">
                 🌱 SDG 13: Climate Action
               </span>
-              <span className="text-xs px-2.5 py-1 rounded-lg bg-[#111f18] text-cyan-300 border border-[#203a2c]">
+              <span className="text-xs px-2.5 py-1 rounded-lg bg-[#0e1219] text-cyan-300 border border-[#1a2230]">
                 🌊 SDG 14: Oceans
               </span>
-              <span className="text-xs px-2.5 py-1 rounded-lg bg-[#111f18] text-amber-300 border border-[#203a2c]">
+              <span className="text-xs px-2.5 py-1 rounded-lg bg-[#0e1219] text-amber-300 border border-[#1a2230]">
                 🌲 SDG 15: Land
               </span>
             </div>
@@ -44,7 +44,7 @@ export const Footer = ({ setActivePage }) => {
             <ul className="space-y-2 text-sm">
               <li>
                 <button 
-                  onClick={() => { setActivePage('dashboard'); window.scrollTo({ top: 0, behavior: 'smooth' }); }}
+                  onClick={() => { setActivePage('dashboard');  }}
                   className="hover:text-eco-400 transition-colors"
                 >
                   Dashboard & Stats
@@ -52,7 +52,7 @@ export const Footer = ({ setActivePage }) => {
               </li>
               <li>
                 <button 
-                  onClick={() => { setActivePage('content-gen'); window.scrollTo({ top: 0, behavior: 'smooth' }); }}
+                  onClick={() => { setActivePage('content-gen');  }}
                   className="hover:text-eco-400 transition-colors"
                 >
                   AI Content Generator
@@ -60,7 +60,7 @@ export const Footer = ({ setActivePage }) => {
               </li>
               <li>
                 <button 
-                  onClick={() => { setActivePage('poster-gen'); window.scrollTo({ top: 0, behavior: 'smooth' }); }}
+                  onClick={() => { setActivePage('poster-gen');  }}
                   className="hover:text-eco-400 transition-colors"
                 >
                   Visual Poster Studio
@@ -68,7 +68,7 @@ export const Footer = ({ setActivePage }) => {
               </li>
               <li>
                 <button 
-                  onClick={() => { setActivePage('history'); window.scrollTo({ top: 0, behavior: 'smooth' }); }}
+                  onClick={() => { setActivePage('history');  }}
                   className="hover:text-eco-400 transition-colors"
                 >
                   Campaign Archive
@@ -76,7 +76,7 @@ export const Footer = ({ setActivePage }) => {
               </li>
               <li>
                 <button 
-                  onClick={() => { setActivePage('about'); window.scrollTo({ top: 0, behavior: 'smooth' }); }}
+                  onClick={() => { setActivePage('about');  }}
                   className="hover:text-eco-400 transition-colors"
                 >
                   Mini Project Overview
@@ -90,7 +90,7 @@ export const Footer = ({ setActivePage }) => {
             <h4 className="font-display font-semibold text-white text-sm tracking-wider uppercase mb-3">
               Academic Submission
             </h4>
-            <div className="bg-[#101a14] border border-[#1d3326] p-3.5 rounded-xl space-y-2 text-xs">
+            <div className="bg-[#0d1015] border border-[#181e2a] p-3.5 rounded-xl space-y-2 text-xs">
               <div className="flex items-center gap-1.5 text-eco-400 font-medium">
                 <ShieldCheck className="w-4 h-4" />
                 <span>Environmental Studies (EVS)</span>
@@ -98,7 +98,7 @@ export const Footer = ({ setActivePage }) => {
               <p className="text-slate-400">
                 Department of Computer Science & Engineering / EVS Mini Project.
               </p>
-              <div className="pt-2 border-t border-[#1b2f22] text-slate-500">
+              <div className="pt-2 border-t border-[#161c27] text-slate-500">
                 Tech Stack: React • Vite • Tailwind • Node.js • Gemini AI Ready
               </div>
             </div>
@@ -107,7 +107,7 @@ export const Footer = ({ setActivePage }) => {
         </div>
 
         {/* Bottom bar */}
-        <div className="mt-8 pt-6 border-t border-[#15271d] flex flex-col sm:flex-row items-center justify-between text-xs text-slate-500 gap-4">
+        <div className="mt-8 pt-6 border-t border-[#111720] flex flex-col sm:flex-row items-center justify-between text-xs text-slate-500 gap-4">
           <p>© {new Date().getFullYear()} EcoGen AI. Designed for Environmental Awareness & Climate Advocacy.</p>
           <div className="flex items-center gap-1">
             <span>Built with</span>

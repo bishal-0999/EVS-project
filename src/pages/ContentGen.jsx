@@ -1,3 +1,5 @@
+import { LEARN_VISUALS } from '../data/learnVisuals';
+import { AUDIENCES, getAudienceProfile } from '../../shared/audienceProfiles';
 import React, { useState, useEffect } from 'react';
 import { 
   Sparkles, Copy, Check, BookmarkPlus, RefreshCw, 
@@ -46,14 +48,7 @@ export const ContentGen = ({
     'Custom Topic'
   ];
 
-  const audienceOptions = [
-    'Children',
-    'School Students',
-    'College Students',
-    'General Public',
-    'Farmers',
-    'Working Professionals'
-  ];
+  const audienceOptions = AUDIENCES;
 
   const languageOptions = [
     { label: 'English', native: 'English' },
@@ -210,7 +205,7 @@ export const ContentGen = ({
   const handleCopyFullOutput = () => {
     if (!generatedData) return;
     const fullText = `${generatedData.title}
-    
+
 ${generatedData.shortDescription}
 
 ${generatedData.mainContent}
@@ -271,7 +266,7 @@ ${generatedData.hashtags.join(' ')}`;
       });
     }
     setActivePage('poster-gen');
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+
   };
 
   return (
@@ -308,7 +303,7 @@ ${generatedData.hashtags.join(' ')}`;
                 className="glass-input w-full text-xs font-medium cursor-pointer"
               >
                 {topicOptions.map((opt) => (
-                  <option key={opt} value={opt} className="bg-[#0b1410] text-slate-100">
+                  <option key={opt} value={opt} className="bg-[#090c10] text-slate-100">
                     {opt}
                   </option>
                 ))}
@@ -336,16 +331,19 @@ ${generatedData.hashtags.join(' ')}`;
                 <span>2. Target Audience</span>
               </label>
               <select
+                aria-label="Target audience"
+                aria-describedby="audience-guidance"
                 value={targetAudience}
                 onChange={(e) => setTargetAudience(e.target.value)}
                 className="glass-input w-full text-xs font-medium cursor-pointer"
               >
                 {audienceOptions.map((aud) => (
-                  <option key={aud} value={aud} className="bg-[#0b1410] text-slate-100">
+                  <option key={aud} value={aud} className="bg-[#090c10] text-slate-100">
                     {aud}
                   </option>
                 ))}
               </select>
+              <p id="audience-guidance" className="mt-2 text-xs leading-relaxed text-slate-400" aria-live="polite">{getAudienceProfile(targetAudience).summary}</p>
             </div>
 
             {/* 3. Language Selector */}
@@ -362,8 +360,8 @@ ${generatedData.hashtags.join(' ')}`;
                     onClick={() => setLanguage(lang.label)}
                     className={`px-2.5 py-2 rounded-xl text-xs font-medium border text-center transition-all ${
                       language === lang.label
-                        ? 'bg-[#142e20] border-eco-500 text-eco-300 shadow-sm'
-                        : 'bg-[#09130e] border-[#1b3124] text-slate-400 hover:text-slate-200'
+                        ? 'bg-[#131923] border-eco-500 text-eco-300 shadow-sm'
+                        : 'bg-[#080b0f] border-[#161d28] text-slate-400 hover:text-slate-200'
                     }`}
                   >
                     <span className="block font-semibold">{lang.label}</span>
@@ -390,7 +388,7 @@ ${generatedData.hashtags.join(' ')}`;
                       className={`w-full p-2.5 rounded-xl text-left border transition-all flex items-center justify-between ${
                         isSelected
                           ? 'bg-eco-950/80 border-eco-500 text-eco-300'
-                          : 'bg-[#09130e] border-[#1b3124] text-slate-300 hover:border-slate-600'
+                          : 'bg-[#080b0f] border-[#161d28] text-slate-300 hover:border-slate-600'
                       }`}
                     >
                       <div>
@@ -417,8 +415,8 @@ ${generatedData.hashtags.join(' ')}`;
                     onClick={() => setTone(t.label)}
                     className={`p-2 rounded-xl text-left border transition-all ${
                       tone === t.label
-                        ? 'bg-[#152e20] border-eco-500 text-eco-300'
-                        : 'bg-[#09120e] border-[#1b3124] text-slate-400 hover:text-slate-200'
+                        ? 'bg-[#131924] border-eco-500 text-eco-300'
+                        : 'bg-[#080a0e] border-[#161d28] text-slate-400 hover:text-slate-200'
                     }`}
                   >
                     <span className="text-xs font-semibold block">{t.label}</span>
@@ -455,7 +453,7 @@ ${generatedData.hashtags.join(' ')}`;
           <div className="glass-card p-6 border-eco-500/20 min-h-[580px] flex flex-col justify-between">
             
             {/* Output Header Toolbar */}
-            <div className="flex items-center justify-between pb-4 border-b border-[#1c3326]">
+            <div className="flex items-center justify-between pb-4 border-b border-[#171e2a]">
               <div className="flex items-center gap-2">
                 <span className="w-2.5 h-2.5 rounded-full bg-eco-400 animate-pulse" />
                 <h3 className="font-display font-bold text-white text-base">
@@ -531,10 +529,12 @@ ${generatedData.hashtags.join(' ')}`;
 
             {/* Content Output Body */}
             {!isGenerating && generatedData && (
-              <div className="my-4 space-y-6">
+              <div className="content-result my-4">
                 
                 {/* 1. Title & Short Description */}
-                <div className="p-4 rounded-2xl bg-[#09130e] border border-[#1a3325] space-y-2">
+                <div className="result-hero">
+                  <img className="result-cover" src={(LEARN_VISUALS[generatedData.metadata?.topic || topic] || LEARN_VISUALS.Forests).main.src} alt="" />
+                  <div className="result-hero-content">
                   <div className="flex items-start justify-between gap-2">
                     <div className="flex flex-wrap items-center gap-1.5">
                       <span className="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-eco-500/20 text-eco-300 border border-eco-500/30">
@@ -563,8 +563,9 @@ ${generatedData.hashtags.join(' ')}`;
                   </p>
                 </div>
 
+                </div>
                 {/* 2. Main Awareness Content */}
-                <div className="p-4 rounded-2xl bg-[#070e0a] border border-[#162a1e] space-y-2">
+                <div className="result-section result-body">
                   <div className="flex items-center justify-between">
                     <span className="text-xs font-bold text-slate-300 flex items-center gap-1.5 uppercase tracking-wider">
                       <BookOpen className="w-3.5 h-3.5 text-eco-400" />
@@ -585,7 +586,7 @@ ${generatedData.hashtags.join(' ')}`;
 
                 {/* 3. Key Facts */}
                 {generatedData.keyFacts && generatedData.keyFacts.length > 0 && (
-                  <div className="p-4 rounded-2xl bg-[#0a1610] border border-[#1d3828] space-y-2">
+                  <div className="result-section result-facts">
                     <div className="flex items-center justify-between">
                       <span className="text-xs font-bold text-emerald-300 flex items-center gap-1.5 uppercase tracking-wider">
                         <Lightbulb className="w-3.5 h-3.5 text-emerald-400" />
@@ -612,7 +613,7 @@ ${generatedData.hashtags.join(' ')}`;
 
                 {/* 4. Action Points */}
                 {generatedData.actionPoints && generatedData.actionPoints.length > 0 && (
-                  <div className="p-4 rounded-2xl bg-[#091510] border border-[#1b3626] space-y-2">
+                  <div className="result-section result-actions">
                     <div className="flex items-center justify-between">
                       <span className="text-xs font-bold text-teal-300 flex items-center gap-1.5 uppercase tracking-wider">
                         <CheckCircle2 className="w-3.5 h-3.5 text-teal-400" />
@@ -628,7 +629,7 @@ ${generatedData.hashtags.join(' ')}`;
                     </div>
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 pt-1">
                       {generatedData.actionPoints.map((point, idx) => (
-                        <div key={idx} className="p-2.5 rounded-xl bg-[#060c08] border border-[#152a1d] text-xs text-slate-300 flex items-start gap-2">
+                        <div key={idx} className="p-2.5 rounded-xl bg-[#05070a] border border-[#121822] text-xs text-slate-300 flex items-start gap-2">
                           <span className="text-eco-400 font-bold">0{idx+1}.</span>
                           <span>{point}</span>
                         </div>
@@ -639,7 +640,7 @@ ${generatedData.hashtags.join(' ')}`;
 
                 {/* 5. Call to Action Banner */}
                 {generatedData.callToAction && (
-                  <div className="p-4 rounded-2xl bg-gradient-to-r from-[#0d2217] via-[#0b1c13] to-[#07130d] border border-eco-500/40 space-y-1">
+                  <div className="result-section result-cta">
                     <div className="flex items-center justify-between">
                       <span className="text-[10px] font-bold uppercase tracking-wider text-eco-400 flex items-center gap-1">
                         <Sparkles className="w-3 h-3" />
@@ -660,13 +661,13 @@ ${generatedData.hashtags.join(' ')}`;
 
                 {/* 6. Hashtags */}
                 {generatedData.hashtags && (
-                  <div className="flex flex-wrap items-center gap-1.5 pt-1">
+                  <div className="result-tags flex flex-wrap items-center gap-1.5 pt-1">
                     <span className="text-[11px] text-slate-400 mr-1 font-semibold">Hashtags:</span>
                     {generatedData.hashtags.map((tag, i) => (
                       <span 
                         key={i} 
                         onClick={() => handleCopyText(tag, `Hashtag ${tag}`)}
-                        className="text-xs px-2.5 py-1 rounded-lg bg-[#0e1f16] hover:bg-[#153123] text-eco-400 border border-[#1c3f2b] cursor-pointer transition-colors"
+                        className="text-xs px-2.5 py-1 rounded-lg bg-[#0d1118] hover:bg-[#141a25] text-eco-400 border border-[#1a2231] cursor-pointer transition-colors"
                         title="Click to copy hashtag"
                       >
                         {tag}
@@ -680,8 +681,8 @@ ${generatedData.hashtags.join(' ')}`;
 
             {/* Empty Canvas State */}
             {!isGenerating && !generatedData && (
-              <div className="my-auto py-16 flex flex-col items-center justify-center text-center space-y-4 p-8 border-2 border-dashed border-[#1a3124] rounded-2xl bg-[#09120d]/40">
-                <div className="w-14 h-14 rounded-2xl bg-[#112219] flex items-center justify-center text-eco-400">
+              <div className="my-auto py-16 flex flex-col items-center justify-center text-center space-y-4 p-8 border-2 border-dashed border-[#161c28] rounded-2xl bg-[#080a0e]/40">
+                <div className="w-14 h-14 rounded-2xl bg-[#0f131b] flex items-center justify-center text-eco-400">
                   <Sparkles className="w-7 h-7" />
                 </div>
                 <div className="max-w-md">
@@ -705,7 +706,7 @@ ${generatedData.hashtags.join(' ')}`;
 
             {/* Bottom Actions: Convert to Poster */}
             {generatedData && !isGenerating && (
-              <div className="pt-4 border-t border-[#1c3326] flex flex-col sm:flex-row items-center justify-between gap-3">
+              <div className="pt-4 border-t border-[#171e2a] flex flex-col sm:flex-row items-center justify-between gap-3">
                 <div className="text-xs text-slate-400 flex items-center gap-1.5">
                   <CheckCircle2 className="w-4 h-4 text-emerald-400" />
                   <span>Ready to export or design into a visual awareness poster</span>

@@ -1,3 +1,4 @@
+import { normalizeSocialAudience } from '../../shared/socialAudiences.js';
 import { generateWithGemini } from '../services/geminiService.js';
 import { generateSocialWithGemini } from '../services/socialGeminiService.js';
 
@@ -83,7 +84,7 @@ export const generateSocialHandler = async (req, res) => {
 
     const payload = {
       topic: topic.trim(),
-      audience: String(audience).trim(),
+      audience: normalizeSocialAudience(String(audience).trim()),
       language: String(language).trim(),
       tone: String(tone).trim()
     };

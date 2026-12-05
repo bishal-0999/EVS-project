@@ -1,5 +1,4 @@
-import { GoogleGenAI } from '@google/genai';
-import { generateWithGemini } from './geminiService.js';
+import { buildSocialAudienceGuidance, normalizeSocialAudience } from '../../shared/socialAudiences.js';
 
 /**
  * Service to generate platform-specific social media content for Instagram, LinkedIn, X, and WhatsApp
@@ -10,6 +9,7 @@ export const generateSocialWithGemini = async ({
   language = 'English',
   tone = 'Motivational'
 }) => {
+  audience = normalizeSocialAudience(audience);
   const apiKey = process.env.GEMINI_API_KEY;
 
   if (!apiKey || apiKey.trim() === '' || apiKey === 'YOUR_GEMINI_API_KEY_HERE') {
@@ -29,10 +29,14 @@ Generate tailored, platform-specific environmental awareness content for FOUR di
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 PLATFORM-SPECIFIC GUIDELINES:
 1. Instagram: Engaging storytelling, vibrant emojis, bulleted tips, strong community question, 6-10 curated hashtags in ${language}.
-2. LinkedIn: Professional thought-leadership, ESG/educational angle, institutional perspective, structured formatting, 4-6 industry hashtags.
-3. X (Twitter): Punchy, high-impact message under 260 characters with an urgent statistic, clear call to action, and 2-4 viral hashtags.
+2. LinkedIn: Thoughtful, credible writing with examples relevant to the selected audience, structured formatting, 4-6 industry hashtags.
+3. X (Twitter): Punchy, high-impact message under 260 characters with an accurate simple takeaway, clear call to action, and 2-4 viral hashtags.
 4. WhatsApp: Direct broadcast formatting using *bold* text, clear bullet points, friendly conversational tone suitable for forwarding in group chats.
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+${buildSocialAudienceGuidance(audience)}
+
+Use only the selected adult audience for all four platforms.
 
 You MUST return a strictly formatted JSON object with EXACTLY the following structure:
 {
@@ -44,8 +48,8 @@ You MUST return a strictly formatted JSON object with EXACTLY the following stru
   },
   "linkedin": {
     "caption": "Professional in-depth thought-leadership post for LinkedIn in ${language}",
-    "shortMessage": "A concise summary insight for professionals in ${language}",
-    "callToAction": "Professional call to action for organizational/student action in ${language}",
+    "shortMessage": "A concise summary insight for ${audience} in ${language}",
+    "callToAction": "A practical call to action tailored to ${audience} in ${language}",
     "hashtags": ["#Tag1", "#Tag2", "#Tag3"]
   },
   "x": {

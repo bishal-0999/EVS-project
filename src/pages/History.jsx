@@ -129,7 +129,7 @@ export const History = ({
     }
 
     setPreviewItem(null);
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+
     showToast(`Loaded "${item.title}" into generator!`, 'success');
   };
 
@@ -176,7 +176,7 @@ export const History = ({
 
     setPreviewItem(null);
     setActivePage('poster-gen');
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+
     showToast(`Created poster draft for "${effectiveHeadline}"!`, 'success');
   };
 
@@ -328,7 +328,7 @@ export const History = ({
       </div>
 
       {/* Search & Multi-Filter Control Panel */}
-      <div className="glass-card p-5 border-[#1e382a] space-y-4 shadow-xl">
+      <div className="glass-card p-5 border-[#19212e] space-y-4 shadow-xl">
         {/* Row 1: Search Bar & Sort Dropdown */}
         <div className="flex flex-col md:flex-row items-stretch md:items-center justify-between gap-3">
           {/* Real-time search */}
@@ -357,7 +357,7 @@ export const History = ({
             <select
               value={sortBy}
               onChange={(e) => setSortBy(e.target.value)}
-              className="glass-input text-xs !py-2 !px-3 bg-[#0d1712]"
+              className="glass-input text-xs !py-2 !px-3 bg-[#0b0e13]"
             >
               <option value="newest">Newest First</option>
               <option value="oldest">Oldest First</option>
@@ -367,7 +367,7 @@ export const History = ({
         </div>
 
         {/* Row 2: Filter Selectors (Content Type, Audience, Language) */}
-        <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-2 border-t border-[#182c20]">
+        <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-2 border-t border-[#141a24]">
           {/* Content Type Filter */}
           <div>
             <label className="block text-[11px] font-semibold uppercase tracking-wider text-slate-400 mb-1.5">
@@ -376,7 +376,7 @@ export const History = ({
             <select
               value={selectedContentType}
               onChange={(e) => setSelectedContentType(e.target.value)}
-              className="glass-input w-full text-xs bg-[#0c1611]"
+              className="glass-input w-full text-xs bg-[#0a0d12]"
             >
               <option value="all">All Content Types</option>
               <option value="Awareness Article">Awareness Article</option>
@@ -396,7 +396,7 @@ export const History = ({
             <select
               value={selectedAudience}
               onChange={(e) => setSelectedAudience(e.target.value)}
-              className="glass-input w-full text-xs bg-[#0c1611]"
+              className="glass-input w-full text-xs bg-[#0a0d12]"
             >
               <option value="all">All Audiences</option>
               <option value="College Students">College Students</option>
@@ -416,7 +416,7 @@ export const History = ({
             <select
               value={selectedLanguage}
               onChange={(e) => setSelectedLanguage(e.target.value)}
-              className="glass-input w-full text-xs bg-[#0c1611]"
+              className="glass-input w-full text-xs bg-[#0a0d12]"
             >
               <option value="all">All Languages</option>
               <option value="English">English</option>
@@ -456,8 +456,8 @@ export const History = ({
 
       {/* Content Grid */}
       {filteredItems.length === 0 ? (
-        <div className="glass-card p-12 text-center space-y-4 border-dashed border-[#1c3326]">
-          <div className="w-16 h-16 rounded-2xl bg-[#112219] mx-auto flex items-center justify-center text-slate-500">
+        <div className="glass-card p-12 text-center space-y-4 border-dashed border-[#171e2a]">
+          <div className="w-16 h-16 rounded-2xl bg-[#0f131b] mx-auto flex items-center justify-center text-slate-500">
             <HistoryIcon className="w-8 h-8 text-eco-500/50" />
           </div>
           <div className="max-w-md mx-auto space-y-1">
@@ -503,7 +503,7 @@ export const History = ({
                 setPreviewItem(item);
                 setModalActiveTab(item.type === 'poster' ? 'poster' : 'content');
               }}
-              className="glass-card glass-card-hover p-5 cursor-pointer flex flex-col justify-between group border-[#1c3527] hover:border-eco-500/50 transition-all duration-300 relative"
+              className="glass-card glass-card-hover p-5 cursor-pointer flex flex-col justify-between group border-[#171f2b] hover:border-eco-500/50 transition-all duration-300 relative"
             >
               {/* Top Section */}
               <div className="space-y-3">
@@ -511,7 +511,7 @@ export const History = ({
                 <div className="flex items-center justify-between gap-2">
                   <div className="flex items-center gap-1.5 flex-wrap">
                     {/* Content Type Badge */}
-                    <span className="inline-flex items-center gap-1 px-2.5 py-0.8 rounded-md bg-[#14261d] border border-[#1e3c2c] text-[10px] font-bold uppercase tracking-wider text-eco-400">
+                    <span className="inline-flex items-center gap-1 px-2.5 py-0.8 rounded-md bg-[#11161f] border border-[#1a2230] text-[10px] font-bold uppercase tracking-wider text-eco-400">
                       {getItemIcon(item.type, item.contentType)}
                       <span>{item.contentType || item.type}</span>
                     </span>
@@ -532,7 +532,7 @@ export const History = ({
                 {/* Badges: Topic, Audience, Language */}
                 <div className="flex flex-wrap items-center gap-1.5 pt-0.5">
                   {/* Topic badge */}
-                  <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-[#0e1c15] border border-[#1a3225] text-[11px] text-emerald-300 font-medium truncate max-w-[170px]">
+                  <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-[#0c1016] border border-[#161d29] text-[11px] text-emerald-300 font-medium truncate max-w-[170px]">
                     <span className="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
                     {item.topic}
                   </span>
@@ -552,12 +552,12 @@ export const History = ({
 
                 {/* Visual / Text Body Preview */}
                 {item.type === 'poster' && item.previewData ? (
-                  <div className="overflow-hidden rounded-xl bg-black/40 border border-[#1b3124] p-1 pointer-events-none scale-95 transform origin-top shadow-inner">
+                  <div className="overflow-hidden rounded-xl bg-black/40 border border-[#161d28] p-1 pointer-events-none scale-95 transform origin-top shadow-inner">
                     <PosterCanvas data={item.previewData} className="!max-w-full" />
                   </div>
                 ) : (
                   <div className="space-y-2">
-                    <p className="text-xs text-slate-300 line-clamp-3 leading-relaxed font-sans bg-[#09110d] p-3 rounded-xl border border-[#16271e]">
+                    <p className="text-xs text-slate-300 line-clamp-3 leading-relaxed font-sans bg-[#070a0e] p-3 rounded-xl border border-[#121720]">
                       {item.content || item.shortDescription || 'Campaign details available.'}
                     </p>
 
@@ -575,12 +575,12 @@ export const History = ({
               </div>
 
               {/* Bottom Actions Toolbar */}
-              <div className="pt-3.5 mt-4 border-t border-[#182c20] flex items-center justify-between gap-2">
+              <div className="pt-3.5 mt-4 border-t border-[#141a24] flex items-center justify-between gap-2">
                 {/* Left primary actions: Reuse & Create Poster */}
                 <div className="flex items-center gap-1.5">
                   <button
                     onClick={(e) => handleReuse(item, e)}
-                    className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-[#14261c] hover:bg-eco-500 hover:text-slate-950 text-eco-400 text-xs font-semibold transition-all border border-[#1e3c2c]"
+                    className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-[#11161f] hover:bg-eco-500 hover:text-slate-950 text-eco-400 text-xs font-semibold transition-all border border-[#1a2230]"
                     title="Load this campaign back into Generator"
                   >
                     <RotateCcw className="w-3 h-3" />
@@ -589,7 +589,7 @@ export const History = ({
 
                   <button
                     onClick={(e) => handleCreatePoster(item, e)}
-                    className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-[#11231a] hover:bg-emerald-500 hover:text-slate-950 text-emerald-400 text-xs font-semibold transition-all border border-[#1e3b2b]"
+                    className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-[#0f141c] hover:bg-emerald-500 hover:text-slate-950 text-emerald-400 text-xs font-semibold transition-all border border-[#1a222f]"
                     title="Convert into a Visual Poster"
                   >
                     <Palette className="w-3 h-3" />
@@ -601,7 +601,7 @@ export const History = ({
                 <div className="flex items-center gap-1">
                   <button
                     onClick={(e) => handleCopyText(item.content || item.title, item.id, e)}
-                    className="p-1.5 rounded-lg bg-[#112017] hover:bg-[#1a3424] text-slate-300 hover:text-white transition-colors"
+                    className="p-1.5 rounded-lg bg-[#0e131a] hover:bg-[#161d2a] text-slate-300 hover:text-white transition-colors"
                     title="Copy text"
                   >
                     {copiedId === item.id ? <Check className="w-3.5 h-3.5 text-emerald-400" /> : <Copy className="w-3.5 h-3.5" />}
@@ -609,7 +609,7 @@ export const History = ({
 
                   <button
                     onClick={(e) => handleDelete(item.id, e)}
-                    className="p-1.5 rounded-lg bg-[#112017] hover:bg-rose-950/60 text-slate-400 hover:text-rose-400 transition-colors"
+                    className="p-1.5 rounded-lg bg-[#0e131a] hover:bg-rose-950/60 text-slate-400 hover:text-rose-400 transition-colors"
                     title="Delete from archive"
                   >
                     <Trash2 className="w-3.5 h-3.5" />
@@ -632,7 +632,7 @@ export const History = ({
         {previewItem && (
           <div className="space-y-6">
             {/* Metadata Header Bar */}
-            <div className="bg-[#09120d] border border-[#1a3224] rounded-2xl p-4 grid grid-cols-2 sm:grid-cols-4 gap-3 text-xs">
+            <div className="bg-[#080a0e] border border-[#161d29] rounded-2xl p-4 grid grid-cols-2 sm:grid-cols-4 gap-3 text-xs">
               <div>
                 <span className="block text-[10px] uppercase font-bold text-slate-500 tracking-wider">Topic</span>
                 <span className="font-semibold text-emerald-300 text-sm">{previewItem.topic}</span>
@@ -658,7 +658,7 @@ export const History = ({
                 <span>Generated on: <strong>{formatDate(previewItem.generatedDate || previewItem.date)}</strong> at {formatTime(previewItem.generatedDate || previewItem.date)}</span>
               </div>
               {previewItem.tone && (
-                <span className="px-2 py-0.5 rounded-md bg-[#13231a] text-eco-300 border border-[#1f3b2c] text-[11px]">
+                <span className="px-2 py-0.5 rounded-md bg-[#10141d] text-eco-300 border border-[#1a2230] text-[11px]">
                   Tone: {previewItem.tone}
                 </span>
               )}
@@ -667,12 +667,12 @@ export const History = ({
             {/* Poster Canvas Display */}
             {previewItem.type === 'poster' && previewItem.previewData ? (
               <div className="space-y-4">
-                <div className="flex flex-col items-center justify-center p-6 bg-[#08100c] rounded-2xl border border-[#1a3325]">
+                <div className="flex flex-col items-center justify-center p-6 bg-[#07090d] rounded-2xl border border-[#161d29]">
                   <PosterCanvas data={previewItem.previewData} />
                 </div>
 
                 {previewItem.previewData && (
-                  <div className="bg-[#0b1611] p-4 rounded-xl border border-[#1b3124] text-xs space-y-2">
+                  <div className="bg-[#090c12] p-4 rounded-xl border border-[#161d28] text-xs space-y-2">
                     <h4 className="font-bold text-slate-200">Poster Specifications</h4>
                     <p className="text-slate-400"><strong>Headline:</strong> {previewItem.previewData.headline}</p>
                     <p className="text-slate-400"><strong>Subheadline:</strong> {previewItem.previewData.subheadline}</p>
@@ -684,7 +684,7 @@ export const History = ({
             ) : previewItem.platforms ? (
               /* Social Media Platforms Tabs */
               <div className="space-y-4">
-                <div className="flex items-center gap-2 border-b border-[#1b3124] pb-2">
+                <div className="flex items-center gap-2 border-b border-[#161d28] pb-2">
                   {Object.keys(previewItem.platforms).map((plat) => (
                     <button
                       key={plat}
@@ -692,7 +692,7 @@ export const History = ({
                       className={`px-3 py-1.5 rounded-lg text-xs font-bold uppercase tracking-wider transition-all ${
                         modalActiveTab === plat || (modalActiveTab === 'content' && plat === Object.keys(previewItem.platforms)[0])
                           ? 'bg-eco-500 text-slate-950 shadow-md'
-                          : 'bg-[#0f1b15] text-slate-400 hover:text-slate-200'
+                          : 'bg-[#0c1016] text-slate-400 hover:text-slate-200'
                       }`}
                     >
                       {plat}
@@ -705,7 +705,7 @@ export const History = ({
                   const platData = previewItem.platforms[currentPlatKey];
                   if (!platData) return null;
                   return (
-                    <div className="bg-[#08110c] border border-[#1a3124] rounded-xl p-5 space-y-4">
+                    <div className="bg-[#07090d] border border-[#161c28] rounded-xl p-5 space-y-4">
                       <div>
                         <span className="text-[10px] uppercase font-bold text-slate-500">Caption & Body</span>
                         <p className="text-slate-200 text-sm whitespace-pre-wrap font-sans mt-1 leading-relaxed">
@@ -727,7 +727,7 @@ export const History = ({
                       {platData.hashtags && platData.hashtags.length > 0 && (
                         <div className="flex flex-wrap gap-1.5 pt-2">
                           {platData.hashtags.map((tag, i) => (
-                            <span key={i} className="text-xs px-2.5 py-0.5 rounded-md bg-[#102218] text-eco-300 border border-[#1e3e2c] font-mono">
+                            <span key={i} className="text-xs px-2.5 py-0.5 rounded-md bg-[#0e131b] text-eco-300 border border-[#1a2331] font-mono">
                               {tag}
                             </span>
                           ))}
@@ -742,13 +742,13 @@ export const History = ({
               <div className="space-y-4">
                 {/* Short description */}
                 {previewItem.shortDescription && (
-                  <div className="p-4 rounded-xl bg-[#0d1c15] border border-eco-500/20 text-eco-200 text-sm">
+                  <div className="p-4 rounded-xl bg-[#0c0f16] border border-eco-500/20 text-eco-200 text-sm">
                     {previewItem.shortDescription}
                   </div>
                 )}
 
                 {/* Main Content Body */}
-                <div className="bg-[#08110c] border border-[#1a3124] rounded-xl p-5 text-slate-200 text-sm whitespace-pre-wrap leading-relaxed max-h-[340px] overflow-y-auto font-sans">
+                <div className="bg-[#07090d] border border-[#161c28] rounded-xl p-5 text-slate-200 text-sm whitespace-pre-wrap leading-relaxed max-h-[340px] overflow-y-auto font-sans">
                   {previewItem.content}
                 </div>
 
@@ -756,7 +756,7 @@ export const History = ({
                 {(previewItem.keyFacts?.length > 0 || previewItem.actionPoints?.length > 0) && (
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2">
                     {previewItem.keyFacts?.length > 0 && (
-                      <div className="bg-[#0a1510] border border-[#172d20] p-3.5 rounded-xl space-y-2">
+                      <div className="bg-[#090c11] border border-[#141a24] p-3.5 rounded-xl space-y-2">
                         <h5 className="font-bold text-xs text-eco-400 uppercase tracking-wider flex items-center gap-1.5">
                           <CheckCircle2 className="w-3.5 h-3.5" />
                           <span>Key Ecological Facts</span>
@@ -770,7 +770,7 @@ export const History = ({
                     )}
 
                     {previewItem.actionPoints?.length > 0 && (
-                      <div className="bg-[#0a1510] border border-[#172d20] p-3.5 rounded-xl space-y-2">
+                      <div className="bg-[#090c11] border border-[#141a24] p-3.5 rounded-xl space-y-2">
                         <h5 className="font-bold text-xs text-emerald-400 uppercase tracking-wider flex items-center gap-1.5">
                           <Sparkles className="w-3.5 h-3.5" />
                           <span>Action Points</span>
@@ -796,7 +796,7 @@ export const History = ({
                   {previewItem.hashtags && previewItem.hashtags.length > 0 && (
                     <div className="flex flex-wrap gap-1.5">
                       {previewItem.hashtags.map((tag, i) => (
-                        <span key={i} className="text-xs px-2.5 py-0.5 rounded-md bg-[#102218] text-eco-300 border border-[#1e3e2c] font-mono">
+                        <span key={i} className="text-xs px-2.5 py-0.5 rounded-md bg-[#0e131b] text-eco-300 border border-[#1a2331] font-mono">
                           {tag}
                         </span>
                       ))}
@@ -807,7 +807,7 @@ export const History = ({
             )}
 
             {/* Modal Bottom Actions Footer */}
-            <div className="pt-4 border-t border-[#1c3326] flex flex-wrap items-center justify-between gap-3">
+            <div className="pt-4 border-t border-[#171e2a] flex flex-wrap items-center justify-between gap-3">
               {/* Left Action Buttons */}
               <div className="flex items-center gap-2">
                 <button

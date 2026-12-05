@@ -1,3 +1,5 @@
+import { buildAudienceGuidance } from '../../shared/audienceProfiles.js';
+
 /**
  * Service to interact with Google Gemini API and generate structured multilingual environmental awareness content.
  */
@@ -77,6 +79,8 @@ ${specificGuideline}
 - CRITICAL: EVERY SINGLE FIELD (title, subtitle, content, keyFacts, actionPoints, callToAction, and hashtags) MUST be written in the target language (${language}).
 - DO NOT mix languages inappropriately. Avoid robotic or word-for-word machine translation.
 - Tone should be distinctly ${tone}, adjusted for the comprehension and motivation level of ${audience}.
+
+${buildAudienceGuidance(audience)}
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 
 You MUST return a strictly formatted JSON object with EXACTLY the following structure:
@@ -85,9 +89,9 @@ You MUST return a strictly formatted JSON object with EXACTLY the following stru
   "subtitle": "A concise, impactful 1-2 sentence overview in ${language}",
   "content": "The main comprehensive body narrative with well-structured paragraphs in ${language}",
   "keyFacts": [
-    "Compelling scientific fact or data metric 1 in ${language}",
-    "Compelling scientific fact or data metric 2 in ${language}",
-    "Compelling scientific fact or data metric 3 in ${language}"
+    "Accurate, audience-appropriate fact 1 in ${language}",
+    "Accurate, audience-appropriate fact 2 in ${language}",
+    "Accurate, audience-appropriate fact 3 in ${language}"
   ],
   "actionPoints": [
     "Practical action point 1 tailored for ${audience} in ${language}",
