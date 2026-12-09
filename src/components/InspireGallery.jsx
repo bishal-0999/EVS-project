@@ -1,10 +1,9 @@
 import React from 'react';
 import { Leaf } from 'lucide-react';
-import { LEARN_VISUALS } from '../data/learnVisuals';
-
-const iconCategories = { Waves: 'Plastic Pollution', Fish: 'Plastic Pollution', TreePine: 'Forests', Leaf: 'Forests', Droplets: 'Water Conservation', Sun: 'Renewable Energy', Zap: 'Renewable Energy', Flame: 'Climate Change', Recycle: 'Waste Management' };
+import { getInspirePhoto } from '../data/siteVisuals';
 
 export function InspireGallery({ posters, posts, setActivePage, setPosterPresetData }) {
+  const usedPhotos = new Set();
   return (
     <section className="inspire-gallery" aria-labelledby="inspire-heading">
       <header className="inspire-heading">
@@ -17,7 +16,8 @@ export function InspireGallery({ posters, posts, setActivePage, setPosterPresetD
       <div className="inspire-posters">
         {posters.map(poster => {
           const data = poster.previewData || {};
-          const photo = (LEARN_VISUALS[poster.category] || LEARN_VISUALS[iconCategories[data.iconType]] || LEARN_VISUALS.Forests).main;
+          const photo = getInspirePhoto(poster.topic || poster.category, data.iconType, usedPhotos);
+          usedPhotos.add(photo.src);
           return <article className="inspire-poster" key={poster.id}>
             <div className="inspire-photo"><img src={photo.src} alt={photo.alt} loading="lazy" /><span>{data.badgeText || poster.category || 'Environmental campaign'}</span></div>
             <div className="inspire-poster-body">

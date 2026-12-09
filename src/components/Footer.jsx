@@ -96,7 +96,7 @@ export const Footer = ({ setActivePage }) => {
                 <span>Environmental Studies (EVS)</span>
               </div>
               <p className="text-slate-400">
-                Department of Computer Science & Engineering / EVS Mini Project.
+                Department of Artificial Intelligence and Machine Learning / EVS Mini Project.
               </p>
               <div className="pt-2 border-t border-[#161c27] text-slate-500">
                 Tech Stack: React • Vite • Tailwind • Node.js • Gemini AI Ready

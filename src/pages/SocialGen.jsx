@@ -1,3 +1,4 @@
+import { SearchSelect } from '../components/SearchSelect';
 import { SOCIAL_AUDIENCES, normalizeSocialAudience } from '../../shared/socialAudiences';
 import { getAudienceProfile } from '../../shared/audienceProfiles';
 import React, { useState, useEffect } from 'react';
@@ -271,17 +272,7 @@ export const SocialGen = ({
               <label className="block text-xs font-bold uppercase tracking-wider text-slate-300 mb-2">
                 1. Environmental Topic
               </label>
-              <select
-                value={topic}
-                onChange={(e) => setTopic(e.target.value)}
-                className="glass-input w-full text-xs font-medium cursor-pointer"
-              >
-                {topicOptions.map((opt) => (
-                  <option key={opt} value={opt} className="bg-[#090c10] text-slate-100">
-                    {opt}
-                  </option>
-                ))}
-              </select>
+              <SearchSelect label="Environmental topic" value={topic} options={topicOptions} onChange={setTopic} />
 
               {topic === 'Custom Topic' && (
                 <div className="mt-2.5">
@@ -303,25 +294,19 @@ export const SocialGen = ({
                 <Users className="w-3.5 h-3.5 text-eco-400" />
                 <span>2. Target Audience</span>
               </label>
-              <select
-                aria-label="Target audience"
-                aria-describedby="audience-guidance"
+              <SearchSelect
+                label="Target audience"
+                describedBy="audience-guidance"
                 value={targetAudience}
+                options={audienceOptions}
                 disabled={isGenerating}
-                onChange={(e) => {
-                  setTargetAudience(e.target.value);
+                onChange={(audience) => {
+                  setTargetAudience(audience);
                   setPlatformsData(null);
                   setSourceInfo(null);
                   setSavedPlatforms({});
                 }}
-                className="glass-input w-full text-xs font-medium cursor-pointer"
-              >
-                {audienceOptions.map((aud) => (
-                  <option key={aud} value={aud} className="bg-[#090c10] text-slate-100">
-                    {aud}
-                  </option>
-                ))}
-              </select>
+              />
               <p id="audience-guidance" className="mt-2 text-xs leading-relaxed text-slate-400" aria-live="polite">{getAudienceProfile(targetAudience).summary}</p>
             </div>
 

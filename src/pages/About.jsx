@@ -1,257 +1,58 @@
 import React from 'react';
-import { 
-  Leaf, Info, ShieldCheck, Target, Cpu, Code2, 
-  Layers, CheckCircle2, ArrowRight, Sparkles, Globe, 
-  Database, Image as ImageIcon, BookOpen
-} from 'lucide-react';
-import { SDG_GOALS, PROJECT_METRICS } from '../data/sdgData';
+import { ArrowUpRight, ArrowRight, Leaf, Sparkles, Globe2, Image, Share2 } from 'lucide-react';
+import { SDG_GOALS } from '../data/sdgData';
+import { ABOUT_PHOTO } from '../data/siteVisuals';
+import './About.css';
 
-export const About = ({ setActivePage }) => {
-  return (
-    <div className="space-y-12 pb-10">
-      
-      {/* Page Header */}
-      <section className="relative overflow-hidden rounded-3xl bg-gradient-to-b from-[#0f141c] via-[#0b0f15] to-[#07090c] border border-eco-500/20 p-8 sm:p-12 shadow-2xl">
-        <div className="max-w-3xl space-y-4">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-eco-500/10 border border-eco-500/30 text-eco-400 text-xs font-semibold uppercase tracking-wider">
-            <ShieldCheck className="w-3.5 h-3.5" />
-            <span>Academic Mini Project Documentation</span>
-          </div>
+const steps = [
+  ['Make it personal.', 'Choose an environmental topic, audience, language, and tone. Shape the message around the people you want to reach.'],
+  ['Give your ideas a voice.', 'Create awareness articles, learning material, slogans, and social captions with audience-aware prompts.'],
+  ['Turn words into action.', 'Design a poster, export your work, and keep your creations in history for your next campaign.'],
+];
+const tools = [
+  { icon: Globe2, title: 'Discover', text: 'Explore environmental topics and find a cause to care about.', page: 'dashboard' },
+  { icon: Sparkles, title: 'Content', text: 'Make complex ideas easier to understand, in your audience’s language.', page: 'content-gen' },
+  { icon: Image, title: 'Posters', text: 'Create visual messages that people can see, save, and share.', page: 'poster-gen' },
+  { icon: Share2, title: 'Social', text: 'Take your message to the platforms where conversations happen.', page: 'social-gen' },
+];
 
-          <h1 className="text-3xl sm:text-5xl font-display font-extrabold text-white tracking-tight">
-            About <span className="gradient-text-eco">EcoGen AI</span>
-          </h1>
+export const About = ({ setActivePage }) => (
+  <div className="about-page">
+    <section className="about-hero" aria-labelledby="about-title">
+      <div className="about-topline"><span><Leaf size={17} /> ABOUT ECOGEN AI</span><span>BMSIT · EVS MINI PROJECT</span></div>
+      <div className="about-hero-copy">
+        <p className="about-eyebrow">A little awareness. A lasting difference.</p>
+        <h1 id="about-title">Better words.<br />A <em>greener</em> world.</h1>
+        <div className="about-hero-bottom"><p>We’re making environmental awareness easier to create, easier to understand, and easier to share.</p><a href="#about-story" onClick={(event) => { event.preventDefault(); const story = document.getElementById('about-story'); story?.scrollIntoView({ behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth' }); story?.focus({ preventScroll: true }); }} className="about-story-link">Our story <ArrowRight size={20} /></a></div>
+      </div>
+      <figure className="about-landscape"><img src={ABOUT_PHOTO.src} alt={ABOUT_PHOTO.alt} fetchPriority="high" /><figcaption><span>ONE PLANET. MANY VOICES.</span><a href={ABOUT_PHOTO.creditUrl} target="_blank" rel="noreferrer">Photography / Unsplash <ArrowUpRight size={14} /></a></figcaption></figure>
+    </section>
 
-          <p className="text-slate-300 text-base sm:text-lg leading-relaxed">
-            A comprehensive generative AI platform engineered to accelerate environmental literacy, empower student-led campaigns, and bridge the gap between complex climate science and engaging digital advocacy.
-          </p>
-        </div>
-      </section>
+    <section className="about-story about-section" id="about-story" tabIndex={-1} aria-labelledby="about-story-title">
+      <p className="about-eyebrow">01 / WHY WE EXIST</p>
+      <div><h2 id="about-story-title">Big challenges need<br /><em>clear conversations.</em></h2><div className="about-story-columns"><p>Environmental information can feel complicated. Dense reports and unfamiliar language can stand between a good idea and the people who could act on it.</p><p>EcoGen AI is our response: a place for students, educators, and communities to turn environmental knowledge into useful, approachable messages. From a campus campaign to a simple everyday tip, every voice has a place.</p></div></div>
+    </section>
 
-      {/* Project Abstract & Motivation */}
-      <section className="grid grid-cols-1 md:grid-cols-2 gap-8 items-stretch">
-        <div className="glass-card p-6 sm:p-8 border-eco-500/20 space-y-4 flex flex-col justify-between">
-          <div className="space-y-3">
-            <div className="flex items-center gap-2 text-eco-400 text-xs font-bold uppercase tracking-wider">
-              <Target className="w-4 h-4" />
-              <span>Problem Statement</span>
-            </div>
-            <h3 className="text-xl font-display font-bold text-white">
-              The Climate Communication Barrier
-            </h3>
-            <p className="text-sm text-slate-300 leading-relaxed">
-              While environmental crises like global warming, plastic saturation, and deforestation worsen daily, public advocacy often struggles with communication fatigue. Traditional scientific reports are dense and inaccessible, while grassroots activists lack high-end graphic design tools and content copywriting resources to launch frequent, high-impact digital campaigns.
-            </p>
-          </div>
-          <div className="p-4 rounded-xl bg-[#090c11] border border-[#161d29] text-xs text-slate-400">
-            💡 <strong>Objective:</strong> Automate the end-to-end synthesis of contextual slogans, multi-platform social posts, educational fact sheets, and high-DPI posters using modern Generative AI techniques.
-          </div>
-        </div>
+    <section className="about-tools about-section" aria-labelledby="about-tools-title">
+      <div className="about-section-heading"><div><p className="about-eyebrow">02 / WHAT YOU CAN DO</p><h2 id="about-tools-title">One idea.<br />Many ways to <em>share it.</em></h2></div><p>Go from curiosity to a message<br />you can make your own.</p></div>
+      <div className="about-tools-grid">{tools.map(({ icon: Icon, title, text, page }, i) => <button key={page} type="button" className="about-tool" onClick={() => setActivePage(page)}><div className="about-tool-top"><Icon size={24} strokeWidth={1.5} /><span>0{i + 1}</span></div><h3>{title} <ArrowUpRight size={23} /></h3><p>{text}</p></button>)}</div>
+    </section>
 
-        <div className="glass-card p-6 sm:p-8 border-eco-500/20 space-y-4 flex flex-col justify-between">
-          <div className="space-y-3">
-            <div className="flex items-center gap-2 text-teal-400 text-xs font-bold uppercase tracking-wider">
-              <Sparkles className="w-4 h-4" />
-              <span>The EcoGen Solution</span>
-            </div>
-            <h3 className="text-xl font-display font-bold text-white">
-              AI-Driven Multi-Format Advocacy
-            </h3>
-            <p className="text-sm text-slate-300 leading-relaxed">
-              EcoGen AI democratizes environmental content creation by enabling anyone—from student clubs to educators—to generate customized, scientifically grounded awareness assets in seconds. Its dual-engine architecture combines rich linguistic prompt orchestration with a client-side WYSIWYG graphical canvas for instant poster exporting.
-            </p>
-          </div>
-          <div className="p-4 rounded-xl bg-[#090c11] border border-[#161d29] text-xs text-slate-400">
-            🌱 <strong>Impact:</strong> Reduces campaign preparation time from hours to seconds, multiplying digital awareness throughput across campuses and social media channels.
-          </div>
-        </div>
-      </section>
+    <section className="about-process about-section" aria-labelledby="about-process-title">
+      <div><p className="about-eyebrow">03 / HOW IT WORKS</p><h2 id="about-process-title">From a thought<br />to <em>something tangible.</em></h2><p className="about-process-note">You bring the purpose.<br />EcoGen helps shape the message.</p></div>
+      <ol>{steps.map(([title, text], i) => <li key={title}><span className="about-step-number">0{i + 1}</span><div><h3>{title}</h3><p>{text}</p></div></li>)}</ol>
+    </section>
 
-      {/* UN Sustainable Development Goals (SDG) Alignment Matrix */}
-      <section className="space-y-6">
-        <div className="flex items-center justify-between">
-          <div>
-            <div className="flex items-center gap-2 text-amber-400 text-xs font-bold uppercase tracking-wider">
-              <Globe className="w-4 h-4" />
-              <span>Global Framework</span>
-            </div>
-            <h2 className="text-2xl font-display font-bold text-white mt-1">
-              Alignment with UN Sustainable Development Goals
-            </h2>
-          </div>
-        </div>
+    <section className="about-goals about-section" aria-labelledby="about-goals-title">
+      <div className="about-section-heading"><div><p className="about-eyebrow">04 / A SHARED DIRECTION</p><h2 id="about-goals-title">Small steps.<br /><em>Global goals.</em></h2></div><p>Our project connects environmental education with five UN Sustainable Development Goals.</p></div>
+      <div className="about-goal-list">{SDG_GOALS.map(goal => <div className="about-goal" key={goal.number}><span className="about-goal-number">SDG {String(goal.number).padStart(2, '0')}</span><h3>{goal.title}</h3><p>{goal.description}</p></div>)}</div>
+    </section>
 
-        <div className="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-5 gap-4">
-          {SDG_GOALS.map((sdg) => (
-            <div
-              key={sdg.number}
-              className="glass-card p-5 border-[#19212d] flex flex-col justify-between group hover:border-eco-500/50 transition-all"
-            >
-              <div>
-                <div 
-                  className="w-10 h-10 rounded-xl flex items-center justify-center font-display font-extrabold text-white text-base shadow-md mb-3"
-                  style={{ backgroundColor: sdg.color }}
-                >
-                  {sdg.number}
-                </div>
-                <h3 className="font-bold text-slate-100 text-sm mb-2">
-                  SDG {sdg.number}: {sdg.title}
-                </h3>
-                <p className="text-xs text-slate-400 leading-relaxed">
-                  {sdg.description}
-                </p>
-              </div>
+    <section className="about-academic about-section" aria-labelledby="about-academic-title">
+      <div><p className="about-eyebrow">05 / MADE WITH PURPOSE</p><h2 id="about-academic-title">A student project.<br />A shared <em>responsibility.</em></h2><p className="about-academic-description">Built at BMSIT for Environmental Studies (EVS), exploring how technology can support environmental learning and creative communication.</p><p className="about-department">Department of Artificial Intelligence and Machine Learning<br /><span>EVS Mini Project</span></p></div>
+      <div className="about-build"><p className="about-eyebrow">BEHIND THE EXPERIENCE</p><dl><div><dt>Interface</dt><dd>React · Vite · Tailwind CSS</dd></div><div><dt>Generation</dt><dd>Node.js · Express · Gemini AI</dd></div><div><dt>Poster exports</dt><dd>html-to-image · jsPDF</dd></div><div><dt>Saved creations</dt><dd>Browser storage · JSON export</dd></div></dl></div>
+    </section>
 
-              <div className="mt-4 pt-3 border-t border-[#141a25] text-[11px] font-semibold" style={{ color: sdg.color }}>
-                Key Target Active
-              </div>
-            </div>
-          ))}
-        </div>
-      </section>
-
-      {/* System Architecture & Workflow Diagram */}
-      <section className="glass-card p-6 sm:p-8 border-eco-500/20 space-y-6">
-        <div>
-          <div className="flex items-center gap-2 text-eco-400 text-xs font-bold uppercase tracking-wider">
-            <Cpu className="w-4 h-4" />
-            <span>Technical Methodology</span>
-          </div>
-          <h2 className="text-2xl font-display font-bold text-white mt-1">
-            System Architecture & Pipeline Flow
-          </h2>
-          <p className="text-sm text-slate-400 mt-1">
-            EcoGen AI employs a modular full-stack web architecture designed for low latency, offline resiliency, and seamless AI scaling.
-          </p>
-        </div>
-
-        {/* Architecture Flow Box */}
-        <div className="grid grid-cols-1 md:grid-cols-4 gap-4 p-4 rounded-2xl bg-[#080a0e] border border-[#141a25]">
-          
-          <div className="p-4 rounded-xl bg-[#0d1117] border border-[#19212e] space-y-2">
-            <div className="flex items-center justify-between">
-              <span className="text-xs font-bold text-eco-400">Step 1</span>
-              <Code2 className="w-4 h-4 text-slate-400" />
-            </div>
-            <h4 className="text-sm font-bold text-white">Client Input Studio</h4>
-            <p className="text-xs text-slate-400">
-              User selects topic, tone, format (Social/Slogan/Quiz), target audience, and layout presets in React UI.
-            </p>
-          </div>
-
-          <div className="p-4 rounded-xl bg-[#0d1117] border border-[#19212e] space-y-2">
-            <div className="flex items-center justify-between">
-              <span className="text-xs font-bold text-teal-400">Step 2</span>
-              <Sparkles className="w-4 h-4 text-slate-400" />
-            </div>
-            <h4 className="text-sm font-bold text-white">AI Inference Engine</h4>
-            <p className="text-xs text-slate-400">
-              Context-augmented prompt synthesizing environmental facts, hashtag generation, and readability tuning.
-            </p>
-          </div>
-
-          <div className="p-4 rounded-xl bg-[#0d1117] border border-[#19212e] space-y-2">
-            <div className="flex items-center justify-between">
-              <span className="text-xs font-bold text-cyan-400">Step 3</span>
-              <ImageIcon className="w-4 h-4 text-slate-400" />
-            </div>
-            <h4 className="text-sm font-bold text-white">WYSIWYG Canvas</h4>
-            <p className="text-xs text-slate-400">
-              Real-time SVG & typography composition with html-to-image high-DPI rasterization and PNG/JPEG export.
-            </p>
-          </div>
-
-          <div className="p-4 rounded-xl bg-[#0d1117] border border-[#19212e] space-y-2">
-            <div className="flex items-center justify-between">
-              <span className="text-xs font-bold text-amber-400">Step 4</span>
-              <Database className="w-4 h-4 text-slate-400" />
-            </div>
-            <h4 className="text-sm font-bold text-white">Storage & Analytics</h4>
-            <p className="text-xs text-slate-400">
-              Indexed LocalStorage caching with JSON export capabilities, ready for MongoDB cloud synchronization.
-            </p>
-          </div>
-
-        </div>
-      </section>
-
-      {/* Tech Stack Matrix */}
-      <section className="space-y-6">
-        <h2 className="text-2xl font-display font-bold text-white">
-          Technologies & Frameworks
-        </h2>
-
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-          
-          <div className="glass-card p-5 border-[#171f2b] space-y-3">
-            <span className="text-xs font-bold uppercase text-eco-400">Frontend Layer</span>
-            <h4 className="text-base font-bold text-white">React 18 + Vite</h4>
-            <ul className="space-y-1 text-xs text-slate-400">
-              <li>• Component-driven UI architecture</li>
-              <li>• Lightning-fast HMR with Vite</li>
-              <li>• Responsive hooks & state flow</li>
-            </ul>
-          </div>
-
-          <div className="glass-card p-5 border-[#171f2b] space-y-3">
-            <span className="text-xs font-bold uppercase text-teal-400">Design System</span>
-            <h4 className="text-base font-bold text-white">Tailwind CSS</h4>
-            <ul className="space-y-1 text-xs text-slate-400">
-              <li>• Custom ecological color palettes</li>
-              <li>• Glassmorphic backdrops & glows</li>
-              <li>• Lucide-React SVG icon suite</li>
-            </ul>
-          </div>
-
-          <div className="glass-card p-5 border-[#171f2b] space-y-3">
-            <span className="text-xs font-bold uppercase text-amber-400">Poster Rendering</span>
-            <h4 className="text-base font-bold text-white">HTML-to-Image / Canvas</h4>
-            <ul className="space-y-1 text-xs text-slate-400">
-              <li>• DOM rasterization at 2x DPI</li>
-              <li>• Square, Story & Banner aspect ratios</li>
-              <li>• Client-side lossless PNG export</li>
-            </ul>
-          </div>
-
-          <div className="glass-card p-5 border-[#171f2b] space-y-3">
-            <span className="text-xs font-bold uppercase text-cyan-400">Backend & AI</span>
-            <h4 className="text-base font-bold text-white">Node.js / Express</h4>
-            <ul className="space-y-1 text-xs text-slate-400">
-              <li>• REST API architecture</li>
-              <li>• Pre-configured for Gemini API</li>
-              <li>• CORS and JSON middleware</li>
-            </ul>
-          </div>
-
-        </div>
-      </section>
-
-      {/* Bottom CTA to start generating */}
-      <section className="glass-card p-8 border-eco-500/30 text-center space-y-4 bg-gradient-to-r from-[#0c1017] to-[#0a0d12]">
-        <h3 className="text-2xl font-display font-bold text-white">
-          Ready to create your first environmental campaign?
-        </h3>
-        <p className="text-sm text-slate-300 max-w-xl mx-auto">
-          Start generating viral educational posts, punchy slogans, and printable posters right now.
-        </p>
-        <div className="flex justify-center gap-4 pt-2">
-          <button
-            onClick={() => { setActivePage('content-gen');  }}
-            className="btn-primary"
-          >
-            <Sparkles className="w-4 h-4" />
-            <span>Open Content Generator</span>
-          </button>
-          <button
-            onClick={() => { setActivePage('poster-gen');  }}
-            className="btn-secondary"
-          >
-            <ImageIcon className="w-4 h-4 text-teal-400" />
-            <span>Open Poster Studio</span>
-          </button>
-        </div>
-      </section>
-
-    </div>
-  );
-};
+    <section className="about-cta" aria-labelledby="about-cta-title"><Leaf size={32} strokeWidth={1.4} /><p className="about-eyebrow">YOUR NEXT IDEA STARTS HERE</p><h2 id="about-cta-title">Let’s make something<br /><em>that matters.</em></h2><button type="button" onClick={() => setActivePage('content-gen')}>Start creating <ArrowUpRight size={21} /></button><span className="about-cta-signature">ECOGEN AI / IDEAS FOR A GREENER WORLD</span></section>
+  </div>
+);

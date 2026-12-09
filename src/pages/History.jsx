@@ -241,6 +241,25 @@ export const History = ({
     });
   }, [items, searchQuery, selectedContentType, selectedAudience, selectedLanguage, sortBy]);
 
+  const groupedItems = useMemo(() => {
+    const groups = new Map();
+    const today = new Date();
+    const yesterday = new Date();
+    yesterday.setDate(yesterday.getDate() - 1);
+    for (const item of filteredItems) {
+      const date = new Date(item.generatedDate || item.date);
+      const valid = !Number.isNaN(date.getTime());
+      const key = valid ? date.toDateString() : 'unknown';
+      if (!groups.has(key)) {
+        const prefix = key === today.toDateString() ? 'Today · ' : key === yesterday.toDateString() ? 'Yesterday · ' : '';
+        const label = valid ? prefix + date.toLocaleDateString(undefined, { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }) : 'Date unavailable';
+        groups.set(key, { key, label, items: [] });
+      }
+      groups.get(key).items.push(item);
+    }
+    return [...groups.values()];
+  }, [filteredItems]);
+
   const getItemIcon = (type, contentType) => {
     const t = (contentType || type || '').toLowerCase();
     if (t.includes('poster') || t === 'poster') return <ImageIcon className="w-4 h-4 text-emerald-400" />;
@@ -268,6 +287,7 @@ export const History = ({
   const formatTime = (dateStr) => {
     try {
       const d = new Date(dateStr);
+      if (Number.isNaN(d.getTime())) return '—';
       return d.toLocaleTimeString(undefined, {
         hour: '2-digit',
         minute: '2-digit'
@@ -290,7 +310,7 @@ export const History = ({
             Generated Content History
           </h1>
           <p className="text-slate-400 text-xs sm:text-sm max-w-2xl">
-            Explore, filter, reuse, and convert all your environmental campaigns. Every item is automatically saved to browser <code className="text-eco-400 font-mono text-xs">localStorage</code>.
+            Your campaigns, organised by day. Open a title to view its content, or reuse it to start something new.
           </p>
         </div>
 
@@ -495,129 +515,25 @@ export const History = ({
           </div>
         </div>
       ) : (
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-          {filteredItems.map((item) => (
-            <div
-              key={item.id}
-              onClick={() => {
-                setPreviewItem(item);
-                setModalActiveTab(item.type === 'poster' ? 'poster' : 'content');
-              }}
-              className="glass-card glass-card-hover p-5 cursor-pointer flex flex-col justify-between group border-[#171f2b] hover:border-eco-500/50 transition-all duration-300 relative"
-            >
-              {/* Top Section */}
-              <div className="space-y-3">
-                {/* Meta Header Row */}
-                <div className="flex items-center justify-between gap-2">
-                  <div className="flex items-center gap-1.5 flex-wrap">
-                    {/* Content Type Badge */}
-                    <span className="inline-flex items-center gap-1 px-2.5 py-0.8 rounded-md bg-[#11161f] border border-[#1a2230] text-[10px] font-bold uppercase tracking-wider text-eco-400">
-                      {getItemIcon(item.type, item.contentType)}
-                      <span>{item.contentType || item.type}</span>
-                    </span>
-                  </div>
-
-                  {/* Date & Time */}
-                  <div className="flex items-center gap-1 text-[11px] text-slate-400 shrink-0">
-                    <Calendar className="w-3 h-3 text-slate-500" />
-                    <span>{formatDate(item.generatedDate || item.date)}</span>
-                  </div>
-                </div>
-
-                {/* Title */}
-                <h3 className="font-display font-bold text-base text-white group-hover:text-eco-300 transition-colors line-clamp-2 leading-snug">
-                  {item.title}
-                </h3>
-
-                {/* Badges: Topic, Audience, Language */}
-                <div className="flex flex-wrap items-center gap-1.5 pt-0.5">
-                  {/* Topic badge */}
-                  <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-[#0c1016] border border-[#161d29] text-[11px] text-emerald-300 font-medium truncate max-w-[170px]">
-                    <span className="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
-                    {item.topic}
-                  </span>
-
-                  {/* Audience badge */}
-                  <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-[#101b22] border border-[#1b2f3d] text-[11px] text-cyan-300 font-medium">
-                    <Users className="w-3 h-3 text-cyan-400" />
-                    <span>{item.audience}</span>
-                  </span>
-
-                  {/* Language badge */}
-                  <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-[#1d1828] border border-[#322649] text-[11px] text-purple-300 font-medium">
-                    <Globe className="w-3 h-3 text-purple-400" />
-                    <span>{item.language}</span>
-                  </span>
-                </div>
-
-                {/* Visual / Text Body Preview */}
-                {item.type === 'poster' && item.previewData ? (
-                  <div className="overflow-hidden rounded-xl bg-black/40 border border-[#161d28] p-1 pointer-events-none scale-95 transform origin-top shadow-inner">
-                    <PosterCanvas data={item.previewData} className="!max-w-full" />
-                  </div>
-                ) : (
-                  <div className="space-y-2">
-                    <p className="text-xs text-slate-300 line-clamp-3 leading-relaxed font-sans bg-[#070a0e] p-3 rounded-xl border border-[#121720]">
-                      {item.content || item.shortDescription || 'Campaign details available.'}
-                    </p>
-
-                    {item.hashtags && item.hashtags.length > 0 && (
-                      <div className="flex flex-wrap gap-1">
-                        {item.hashtags.slice(0, 3).map((tag, idx) => (
-                          <span key={idx} className="text-[10px] text-eco-400/80 font-mono">
-                            {tag.startsWith('#') ? tag : `#${tag}`}
-                          </span>
-                        ))}
-                      </div>
-                    )}
-                  </div>
-                )}
-              </div>
-
-              {/* Bottom Actions Toolbar */}
-              <div className="pt-3.5 mt-4 border-t border-[#141a24] flex items-center justify-between gap-2">
-                {/* Left primary actions: Reuse & Create Poster */}
-                <div className="flex items-center gap-1.5">
-                  <button
-                    onClick={(e) => handleReuse(item, e)}
-                    className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-[#11161f] hover:bg-eco-500 hover:text-slate-950 text-eco-400 text-xs font-semibold transition-all border border-[#1a2230]"
-                    title="Load this campaign back into Generator"
-                  >
-                    <RotateCcw className="w-3 h-3" />
-                    <span>Reuse</span>
-                  </button>
-
-                  <button
-                    onClick={(e) => handleCreatePoster(item, e)}
-                    className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-[#0f141c] hover:bg-emerald-500 hover:text-slate-950 text-emerald-400 text-xs font-semibold transition-all border border-[#1a222f]"
-                    title="Convert into a Visual Poster"
-                  >
-                    <Palette className="w-3 h-3" />
-                    <span>Poster</span>
-                  </button>
-                </div>
-
-                {/* Right utility actions: Copy & Delete */}
-                <div className="flex items-center gap-1">
-                  <button
-                    onClick={(e) => handleCopyText(item.content || item.title, item.id, e)}
-                    className="p-1.5 rounded-lg bg-[#0e131a] hover:bg-[#161d2a] text-slate-300 hover:text-white transition-colors"
-                    title="Copy text"
-                  >
-                    {copiedId === item.id ? <Check className="w-3.5 h-3.5 text-emerald-400" /> : <Copy className="w-3.5 h-3.5" />}
-                  </button>
-
-                  <button
-                    onClick={(e) => handleDelete(item.id, e)}
-                    className="p-1.5 rounded-lg bg-[#0e131a] hover:bg-rose-950/60 text-slate-400 hover:text-rose-400 transition-colors"
-                    title="Delete from archive"
-                  >
-                    <Trash2 className="w-3.5 h-3.5" />
-                  </button>
-                </div>
-              </div>
-
-            </div>
+        <div className="history-day-list">
+          {groupedItems.map(group => (
+            <section className="history-day" key={group.key} aria-label={group.label}>
+              <header className="history-day-heading"><h2>{group.label}</h2><span>{group.items.length} {group.items.length === 1 ? 'campaign' : 'campaigns'}</span></header>
+              <ul>
+                {group.items.map(item => (
+                  <li className="history-list-row" key={item.id}>
+                    <time className="history-row-time" dateTime={item.generatedDate || item.date} title={formatDate(item.generatedDate || item.date)}>{formatTime(item.generatedDate || item.date)}</time>
+                    <span className="history-row-icon">{getItemIcon(item.type, item.contentType)}</span>
+                    <button className="history-row-title" title={item.title} onClick={() => { setPreviewItem(item); setModalActiveTab('content'); }}>{item.title || 'Untitled campaign'}</button>
+                    <span className="history-row-type">{item.contentType || item.type}</span>
+                    <div className="history-row-actions">
+                      <button onClick={e => handleReuse(item, e)} title="Reuse in generator" aria-label={`Reuse ${item.title}`}><RotateCcw size={16} /></button>
+                      <button onClick={e => handleDelete(item.id, e)} title="Delete campaign" aria-label={`Delete ${item.title}`} className="history-delete"><Trash2 size={16} /></button>
+                    </div>
+                  </li>
+                ))}
+              </ul>
+            </section>
           ))}
         </div>
       )}

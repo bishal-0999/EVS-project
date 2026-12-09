@@ -1,7 +1,6 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { flushSync } from 'react-dom';
 import { Navbar } from './components/Navbar';
-import { Footer } from './components/Footer';
 import { Toast } from './components/Toast';
 import { Dashboard } from './pages/Dashboard';
 import { ContentGen } from './pages/ContentGen';
@@ -11,8 +10,8 @@ import { History } from './pages/History';
 import { About } from './pages/About';
 import { getHistory } from './utils/storage';
 
-export function App() {
-  const [activePage, updateActivePage] = useState('dashboard');
+export function App({ initialPage = 'dashboard' }) {
+  const [activePage, updateActivePage] = useState(initialPage);
   const transition = useRef(null);
   const mainRef = useRef(null);
   const setActivePage = (page) => {
@@ -135,8 +134,7 @@ export function App() {
         onClose={handleClearToast}
       />
 
-      {/* Global Academic & SDG Footer */}
-      <Footer setActivePage={setActivePage} />
+
     </div>
   );
 }

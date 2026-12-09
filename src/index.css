@@ -462,3 +462,44 @@ body { background: var(--ink); background-image: none; }
 .ecogen-theme .result-tags > span { color:#32576a; }
 .ecogen-theme .result-tags > span[title] { background:#e5eef3; border-color:#c9dce5; }
 @media(max-width:640px) { .result-hero-content,.result-section { padding:22px 18px; } .result-cover { height:160px; } .result-tags { padding:18px; } }
+
+.search-select { position:relative; }
+.ecogen-theme .search-select-trigger { width:100%; display:flex; justify-content:space-between; align-items:center; gap:12px; padding:15px 16px; background:#fff; color:#202c34; border:1px solid #b8c6ce; border-radius:8px; text-align:left; font-size:15px; }
+.ecogen-theme .search-select-trigger[aria-expanded=true],.ecogen-theme .search-select-trigger:focus-visible { border-color:#0868ad; outline:2px solid #0868ad; outline-offset:2px; }
+.ecogen-theme .search-select-menu { position:absolute; top:calc(100% + 8px); left:0; right:0; z-index:60; background:#fff; color:#24313a; border:1px solid #e1e6ea; border-radius:12px; padding:12px; box-shadow:0 12px 36px #0003; }
+.search-select-search { display:flex; align-items:center; gap:10px; padding:10px 12px; border:1px solid #abc1cf; border-radius:8px; color:#647480; }
+.search-select-search:focus-within { outline:2px solid #0868ad; }
+.ecogen-theme .search-select-search input { min-width:0; width:100%; background:white; color:#202c34; border:0; outline:none; box-shadow:none; font-size:16px; padding:0; }
+.search-select-caption { text-transform:uppercase; color:#66747e; font-size:11px; font-weight:700; letter-spacing:.07em; padding:17px 10px 10px; }
+.search-select-options { max-height:260px; overflow-y:auto; overscroll-behavior:contain; }
+.search-select-option { display:flex; align-items:center; justify-content:space-between; gap:12px; padding:13px 12px; border-radius:8px; cursor:pointer; font-size:15px; color:#24313a; }
+.search-select-option:hover,.search-select-option.is-active { background:#f0f4f6; }
+.search-select-option[aria-selected=true] { background:#eaf3fa; font-weight:600; }
+.search-select-option svg { color:#066bb0; flex-shrink:0; }
+.search-select-empty { padding:16px 12px; font-size:14px; color:#66747e; }
+
+.history-day-list { border:1px solid #243442; background:#0c151e; border-radius:12px; overflow:hidden; }
+.history-day + .history-day { border-top:1px solid #2c3c49; }
+.history-day-heading { display:flex; align-items:center; justify-content:space-between; gap:16px; padding:22px 24px; background:#14212c; }
+.ecogen-theme .history-day-heading h2 { font-size:17px; line-height:1.4; font-weight:650; color:#e4edf4; letter-spacing:0; }
+.history-day-heading > span { color:#91a5b5; font-size:13px; white-space:nowrap; }
+.history-list-row { display:flex; align-items:center; gap:18px; padding:12px 24px; min-height:66px; border-top:1px solid #1a2935; }
+.history-list-row:hover { background:#152431; }
+.history-row-time { width:82px; flex-shrink:0; font-size:13px; font-variant-numeric:tabular-nums; color:#a3b7c7; }
+.history-row-icon { display:flex; align-items:center; justify-content:center; width:30px; height:30px; background:#1d3040; border-radius:8px; flex-shrink:0; }
+.history-row-title { min-width:0; flex:1; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; text-align:left; color:#e5edf3; font-size:15px; font-weight:500; }
+.history-row-title:hover { color:#9dd5ff; }
+.history-row-type { color:#8ea6ba; font-size:12px; max-width:160px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+.history-row-actions { display:flex; gap:4px; flex-shrink:0; }
+.history-row-actions button { padding:10px; color:#9eb5c8; border-radius:6px; }
+.history-row-actions button:hover { background:#253b4d; color:#d4eaff; }
+.history-row-actions .history-delete:hover { background:#45242c; color:#ff9fad; }
+.history-list-row button:focus-visible { outline:2px solid #80c4fb; outline-offset:3px; }
+@media(max-width:640px) {
+ .history-day-heading { padding:18px 14px; flex-wrap:wrap; gap:6px; }
+ .history-list-row { padding:10px 12px; gap:10px; }
+ .history-row-time { width:65px; font-size:11px; }
+ .history-row-icon,.history-row-type { display:none; }
+ .history-row-title { font-size:14px; }
+ .history-row-actions button { padding:9px; }
+}

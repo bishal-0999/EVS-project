@@ -1,4 +1,5 @@
-import { LEARN_VISUALS } from '../data/learnVisuals';
+import { SearchSelect } from '../components/SearchSelect';
+import { getContentPhoto, getTopicIcon } from '../data/siteVisuals';
 import { AUDIENCES, getAudienceProfile } from '../../shared/audienceProfiles';
 import React, { useState, useEffect } from 'react';
 import { 
@@ -262,7 +263,7 @@ ${generatedData.hashtags.join(' ')}`;
         ctaText: generatedData.callToAction ? generatedData.callToAction.slice(0, 32) : '#ActOnClimate',
         badgeText: `SDG: ${effectiveTopic}`,
         organizer: 'EcoGen AI Campaign',
-        iconType: effectiveTopic.toLowerCase().includes('water') ? 'Droplets' : effectiveTopic.toLowerCase().includes('plastic') ? 'Waves' : effectiveTopic.toLowerCase().includes('energy') ? 'Sun' : 'Leaf'
+        iconType: getTopicIcon(effectiveTopic)
       });
     }
     setActivePage('poster-gen');
@@ -297,17 +298,7 @@ ${generatedData.hashtags.join(' ')}`;
               <label className="block text-xs font-bold uppercase tracking-wider text-slate-300 mb-2">
                 1. Environmental Topic
               </label>
-              <select
-                value={topic}
-                onChange={(e) => setTopic(e.target.value)}
-                className="glass-input w-full text-xs font-medium cursor-pointer"
-              >
-                {topicOptions.map((opt) => (
-                  <option key={opt} value={opt} className="bg-[#090c10] text-slate-100">
-                    {opt}
-                  </option>
-                ))}
-              </select>
+              <SearchSelect label="Environmental topic" value={topic} options={topicOptions} onChange={setTopic} />
 
               {/* Custom Topic Input if selected */}
               {topic === 'Custom Topic' && (
@@ -330,19 +321,7 @@ ${generatedData.hashtags.join(' ')}`;
                 <Users className="w-3.5 h-3.5 text-eco-400" />
                 <span>2. Target Audience</span>
               </label>
-              <select
-                aria-label="Target audience"
-                aria-describedby="audience-guidance"
-                value={targetAudience}
-                onChange={(e) => setTargetAudience(e.target.value)}
-                className="glass-input w-full text-xs font-medium cursor-pointer"
-              >
-                {audienceOptions.map((aud) => (
-                  <option key={aud} value={aud} className="bg-[#090c10] text-slate-100">
-                    {aud}
-                  </option>
-                ))}
-              </select>
+              <SearchSelect label="Target audience" value={targetAudience} options={audienceOptions} onChange={setTargetAudience} describedBy="audience-guidance" />
               <p id="audience-guidance" className="mt-2 text-xs leading-relaxed text-slate-400" aria-live="polite">{getAudienceProfile(targetAudience).summary}</p>
             </div>
 
@@ -533,7 +512,7 @@ ${generatedData.hashtags.join(' ')}`;
                 
                 {/* 1. Title & Short Description */}
                 <div className="result-hero">
-                  <img className="result-cover" src={(LEARN_VISUALS[generatedData.metadata?.topic || topic] || LEARN_VISUALS.Forests).main.src} alt="" />
+                  <img className="result-cover" src={getContentPhoto(generatedData.metadata?.topic || topic).src} alt="" />
                   <div className="result-hero-content">
                   <div className="flex items-start justify-between gap-2">
                     <div className="flex flex-wrap items-center gap-1.5">

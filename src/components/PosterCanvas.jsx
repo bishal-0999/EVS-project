@@ -1,11 +1,7 @@
 import React, { forwardRef } from 'react';
 import { Leaf } from 'lucide-react';
 
-const POSTER_IMAGES = {
-  Waves: 'ocean', Fish: 'ocean', Droplets: 'waterfall', TreePine: 'forest',
-  Leaf: 'forest', Globe: 'glacier', Flame: 'glacier', Sun: 'solar',
-  Zap: 'solar', Wind: 'forest', Cpu: 'solar', Recycle: 'forest',
-};
+import { getPosterPhoto } from '../data/siteVisuals';
 
 export const PosterCanvas = forwardRef(({ data = {}, className = '' }, ref) => {
   const {
@@ -24,7 +20,7 @@ export const PosterCanvas = forwardRef(({ data = {}, className = '' }, ref) => {
       className={`campaign-poster campaign-poster--${format} bg-gradient-to-br ${bgColor} ${className}`}
       style={{ '--poster-accent': accentColor, '--poster-title-size': ({small: '6cqw', medium: '7.5cqw', large: '9cqw', xl: '10.5cqw'})[fontSize] || '9cqw', textAlign }}>
       <div className="campaign-poster-hero">
-        <img className="campaign-poster-image" src={`/images/learn/${POSTER_IMAGES[iconType] || 'forest'}.jpg`} alt="" />
+        <img className="campaign-poster-image" src={getPosterPhoto(iconType, data.topic).src} alt="" />
         <div className="campaign-poster-shade" />
         <div className="campaign-poster-topline"><span>{badgeText}</span><Leaf aria-hidden="true" /></div>
         <h2 className={fontStyle === 'display' ? 'campaign-poster-title' : 'campaign-poster-title campaign-poster-title--sans'}>{headline}</h2>
